@@ -15,6 +15,7 @@ set -euo pipefail
 : "${SIGN_ID:?Set SIGN_ID (Developer ID Application identity, or '-' for ad-hoc local testing)}"
 SKIP_NOTARIZE="${SKIP_NOTARIZE:-0}"
 ALLOW_NEWER_DYLIB_MINOS="${ALLOW_NEWER_DYLIB_MINOS:-0}"
+TARGET_MACOS="${MACOSX_DEPLOYMENT_TARGET:-}"
 
 IS_ADHOC=0
 if [[ "$SIGN_ID" == "-" ]]; then
@@ -32,8 +33,14 @@ for tool in xcodebuild dylibbundler otool vtool install_name_tool codesign hdiut
 done
 
 OUT="$(mktemp -d)"
-xcodebuild -project Aurora.xcodeproj -scheme Aurora-Release -configuration Release \
-  -destination 'platform=macOS,arch=arm64' -derivedDataPath "$OUT/dd" clean build
+XCODEBUILD_ARGS=(
+  -project Aurora.xcodeproj -scheme Aurora-Release -configuration Release
+  -destination 'platform=macOS,arch=arm64' -derivedDataPath "$OUT/dd"
+)
+if [[ -n "$TARGET_MACOS" ]]; then
+  XCODEBUILD_ARGS+=("MACOSX_DEPLOYMENT_TARGET=$TARGET_MACOS")
+fi
+xcodebuild "${XCODEBUILD_ARGS[@]}" clean build
 APP="$OUT/dd/Build/Products/Release/Aurora.app"
 BIN="$APP/Contents/MacOS/Aurora"
 FRAMEWORKS="$APP/Contents/Frameworks"
