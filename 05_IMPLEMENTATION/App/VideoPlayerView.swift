@@ -25,9 +25,16 @@ private enum Aurora {
                                        startPoint: .leading, endPoint: .trailing)
     static let surface = Color(red: 0.055, green: 0.062, blue: 0.078)
     /// Fixed, so dragging can be bounded and the top-right pill can sit below a Top bar.
-    static let deckHeight: CGFloat = 78
+    static let deckHeight: CGFloat = 62
+    /// Gap under the Floating deck. The drag bounds and preview direction depend on it.
+    static let floatingInset: CGFloat = 14
+    /// Shared by the glass, its rim and the drag hit area.
+    static let deckShape = Capsule(style: .continuous)
+    /// Specular hairline: bright on top, fading toward the bottom.
+    static let rim = LinearGradient(colors: [.white.opacity(0.32), .white.opacity(0.08)],
+                                    startPoint: .top, endPoint: .bottom)
     /// Keep narrow layouts compact, with a longer seek track on larger displays.
-    static func deckWidth(in free: CGFloat) -> CGFloat { max(340, min(680, free - 32)) }
+    static func deckWidth(in free: CGFloat) -> CGFloat { max(300, min(520, free - 32)) }
     static let drawerMotion = Animation.snappy(duration: 0.2, extraBounce: 0)
     static let chromeMotion = Animation.easeOut(duration: 0.22)
 
@@ -910,7 +917,7 @@ private struct ChromeLayer: View {
         let position: CGSize = isDocked ? .zero
             : clamped(dragOffset ?? CGSize(width: storedX, height: storedY), deckWidth: deckWidth, freeWidth: freeWidth)
         // Near the top edge, the timeline preview has to open downward.
-        let nearTop = !isDocked && size.height - Aurora.deckHeight - 18 + position.height < 160
+        let nearTop = !isDocked && size.height - Aurora.deckHeight - Aurora.floatingInset + position.height < 160
 
         ZStack {
             HUDLayer(session: session)
@@ -921,7 +928,7 @@ private struct ChromeLayer: View {
                 ControlDeck(session: session, width: deckWidth, mode: mode, previewBelow: mode == .top || nearTop)
                     .frame(width: deckWidth)
                     // Empty parts of the bar take the drag; buttons and sliders keep their own.
-                    .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .contentShape(Aurora.deckShape)
                     .gesture(drag(from: position, deckWidth: deckWidth, freeWidth: freeWidth),
                              including: isDocked ? .subviews : .all)
                     .onTapGesture(count: 2) {
@@ -929,8 +936,8 @@ private struct ChromeLayer: View {
                         storedY = 0
                     }
                     .onHover { session.isHoveringDeck = $0 }
-                    .padding(.top, mode == .top ? 10 : 0)
-                    .padding(.bottom, mode == .floating ? 18 : (mode == .bottom ? 10 : 0))
+                    .padding(.top, mode == .top ? 8 : 0)
+                    .padding(.bottom, mode == .floating ? Aurora.floatingInset : (mode == .bottom ? 8 : 0))
                 if mode == .top { Spacer(minLength: 0) }
             }
             .frame(maxWidth: .infinity)
@@ -948,9 +955,9 @@ private struct ChromeLayer: View {
     /// Keeps the whole deck on screen, also after the window or drawer changes size.
     private func clamped(_ offset: CGSize, deckWidth: CGFloat, freeWidth: CGFloat) -> CGSize {
         let sideRoom = max(0, (freeWidth - deckWidth) / 2 - 8)
-        let upRoom = max(0, size.height - Aurora.deckHeight - 26)
+        let upRoom = max(0, size.height - Aurora.deckHeight - Aurora.floatingInset - 8)
         return CGSize(width: min(max(offset.width, -sideRoom), sideRoom),
-                      height: min(max(offset.height, -upRoom), 10))
+                      height: min(max(offset.height, -upRoom), Aurora.floatingInset - 8))
     }
 
     private func drag(from position: CGSize, deckWidth: CGFloat, freeWidth: CGFloat) -> some Gesture {
@@ -1035,7 +1042,7 @@ private struct TopRightControls: View {
 
         // The pill moves down only when a Top bar is wide enough to reach it.
         let free = totalWidth - inset
-        let collides = mode == .top && !isMini && (free - Aurora.deckWidth(in: free)) / 2 < 140
+        let collides = mode == .top && !isMini && (free - Aurora.deckWidth(in: free)) / 2 < 126
 
         HStack(spacing: 2) {
             button(isMini ? "pip.exit" : "pip.enter", "Mini Player") { container.toggleMiniPlayer() }
@@ -1050,14 +1057,14 @@ private struct TopRightControls: View {
                 }
             }
         }
-        .padding(4)
+        .padding(3)
         .background {
-            Capsule().fill(Aurora.surface.opacity(0.88))
-                .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5))
+            Capsule().fill(Aurora.surface.opacity(0.72))
+                .overlay(Capsule().strokeBorder(Aurora.rim, lineWidth: 0.6))
                 .shadow(color: .black.opacity(0.35), radius: 10, y: 4)
         }
         .onHover { session.isHoveringTopBar = $0 }
-        .padding(.top, collides ? Aurora.deckHeight + 20 : 14)
+        .padding(.top, collides ? Aurora.deckHeight + 18 : 14)
         .padding(.trailing, 16)
         .offset(x: -inset)
         .animation(Aurora.drawerMotion, value: session.drawerOpen)
@@ -1070,7 +1077,7 @@ private struct TopRightControls: View {
 
     private func button(_ symbol: String, _ help: LocalizedStringKey, active: Bool = false,
                         action: @escaping () -> Void) -> some View {
-        AppleTVIconButton(systemImage: symbol, font: .system(size: 13, weight: .semibold), size: 30,
+        AppleTVIconButton(systemImage: symbol, font: .system(size: 12, weight: .semibold), size: 26,
                           isActive: active, helpText: help, action: action)
             .accessibilityLabel(Text(help))
     }
@@ -1159,7 +1166,7 @@ private struct ControlDeck: View {
     let previewBelow: Bool
 
     var body: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 4) {
             // In Top mode the timeline goes underneath, so its preview drops over the video.
             if mode == .top {
                 controls
@@ -1169,25 +1176,27 @@ private struct ControlDeck: View {
                 controls
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
         .frame(height: Aurora.deckHeight)
         .modifier(DeckSurface(mode: mode))
     }
 
     private var timeline: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             ElapsedLabel(session: session)
             PlayerTimeline(session: session, previewBelow: previewBelow)
             DurationLabel(session: session)
         }
+        // Keeps the time labels clear of the capsule's curved ends.
+        .padding(.horizontal, 8)
         // The hover preview must draw above the buttons when it opens downward.
         .zIndex(1)
     }
 
     private var controls: some View {
         HStack(spacing: 0) {
-            VolumePill(session: session, showsSlider: width >= 440)
+            VolumePill(session: session, showsSlider: width >= 400)
                 .frame(maxWidth: .infinity, alignment: .leading)
             TransportButtons(session: session)
                 .fixedSize()
@@ -1197,37 +1206,39 @@ private struct ControlDeck: View {
     }
 }
 
-/// Liquid Glass on macOS 26 and later; the flat AURORA surface on macOS 15.
+/// Liquid Glass on macOS 26 and later; a frosted material on macOS 15.
 private struct DeckSurface: ViewModifier {
     let mode: OSCMode
 
-    private var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: 22, style: .continuous)
-    }
+    private var shape: Capsule { Aurora.deckShape }
 
     func body(content: Content) -> some View {
         // The compiler check keeps the file building with pre-26 SDKs.
         #if compiler(>=6.2)
         if #available(macOS 26.0, *) {
-            // A light smoke tint keeps white controls readable over bright footage.
-            content.glassEffect(.regular.tint(Color.black.opacity(0.25)), in: shape)
+            content
+                // Behind the content, so the rim never crosses the hover preview.
+                .background { shape.strokeBorder(Aurora.rim, lineWidth: 0.6) }
+                // A light smoke tint lets footage through and still backs white controls.
+                .glassEffect(.regular.tint(Color.black.opacity(0.16)), in: shape)
         } else {
-            flat(content)
+            frosted(content)
         }
         #else
-        flat(content)
+        frosted(content)
         #endif
     }
 
-    private func flat(_ content: Content) -> some View {
+    private func frosted(_ content: Content) -> some View {
         content.background {
-            shape.fill(Aurora.surface.opacity(0.88))
-                .overlay(shape.strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5))
+            shape.fill(.ultraThinMaterial)
+                .shadow(color: .black.opacity(0.35), radius: 14, y: 6)
+                .overlay(shape.fill(Color.black.opacity(0.28)))
+                .overlay(shape.strokeBorder(Aurora.rim, lineWidth: 0.6))
                 .overlay(alignment: mode == .top ? .bottom : .top) {
                     Capsule().fill(Aurora.ribbon).frame(height: 1)
-                        .padding(.horizontal, 36).opacity(0.7)
+                        .padding(.horizontal, 48).opacity(0.35)
                 }
-                .shadow(color: .black.opacity(0.4), radius: 16, y: 8)
         }
     }
 }
@@ -1248,7 +1259,7 @@ private struct DurationLabel: View {
             HStack(spacing: 1) {
                 if remaining && duration > 0 { Text("−").foregroundStyle(.secondary) }
                 TimeText(time: time)
-            }.frame(minHeight: 20).contentShape(Rectangle())
+            }.frame(minHeight: 16).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(duration <= 0)
@@ -1262,8 +1273,8 @@ private struct TimeText: View {
     let time: Double
     var body: some View {
         Text(VideoMetadata.formatTime(time))
-            .font(.system(size: 11, weight: .medium, design: .rounded).monospacedDigit())
-            .foregroundStyle(.white.opacity(0.7))
+            .font(.system(size: 10.5, weight: .medium, design: .rounded).monospacedDigit())
+            .foregroundStyle(.white.opacity(0.82))
             .fixedSize()
     }
 }
@@ -1325,7 +1336,7 @@ private struct PlayerTimeline: View {
                     }
                 }
         }
-        .frame(height: 20)
+        .frame(height: 16)
         .help("Drag to seek. Option-drag for fine control. Right-click for chapters.")
         .contextMenu {
             Button("Back 10 Seconds") { session.seek(by: -10) }
@@ -1356,10 +1367,10 @@ private struct TimelineTrack: View {
         let duration = model.duration
         let time = session.scrubTime ?? model.timePos
         let fill = duration > 0 ? width * min(max(time / duration, 0), 1) : 0
-        let height: CGFloat = expanded ? 7 : 4
+        let height: CGFloat = expanded ? 5.5 : 3
 
         ZStack(alignment: .leading) {
-            Capsule().fill(Color.white.opacity(0.18)).frame(height: height)
+            Capsule().fill(Color.white.opacity(0.26)).frame(height: height)
             // Full-width gradient revealed by a mask, so colours do not stretch as it plays.
             Capsule().fill(Aurora.ribbon).frame(width: width, height: height)
                 .mask(alignment: .leading) { Rectangle().frame(width: fill) }
@@ -1373,7 +1384,7 @@ private struct TimelineTrack: View {
                     .frame(width: 1.5, height: height)
                     .offset(x: width * chapter.time / duration)
             }
-            let diameter: CGFloat = expanded ? 13 : 9
+            let diameter: CGFloat = expanded ? 11 : 8
             Circle().fill(Color.white)
                 .frame(width: diameter, height: diameter)
                 .offset(x: max(0, min(width - diameter, fill - diameter / 2)))
@@ -1405,7 +1416,7 @@ private struct HoverPreview: View {
                     .background(Color.black.opacity(0.82), in: Capsule())
             }
             .frame(width: 170, height: 150, alignment: below ? .top : .bottom)
-            .position(x: min(max(width * fraction, 70), max(70, width - 70)), y: below ? 102 : -82)
+            .position(x: min(max(width * fraction, 70), max(70, width - 70)), y: below ? 98 : -82)
             .allowsHitTesting(false)
         }
     }
@@ -1455,18 +1466,18 @@ private struct VolumePill: View {
         let model = session.model
         HStack(spacing: 4) {
             AppleTVIconButton(systemImage: volumeSymbol(model.volume, muted: model.isMuted),
-                              size: 30, helpText: "Mute (M)") { session.toggleMute() }
+                              font: .system(size: 13, weight: .semibold), size: 26,
+                              helpText: "Mute (M)") { session.toggleMute() }
                 .accessibilityLabel("Mute")
             if showsSlider {
-                AppleTVVolumeSlider(value: model.isMuted ? 0 : model.volume, maxValue: 150) { session.changeVolume(to: $0) }
-                    .padding(.trailing, 8)
+                AppleTVVolumeSlider(value: model.isMuted ? 0 : model.volume, maxValue: 150,
+                                    width: 60, height: 16) { session.changeVolume(to: $0) }
                     .accessibilityElement()
                     .accessibilityLabel("Volume")
                     .accessibilityValue("\(Int(model.volume.rounded())) percent")
                     .accessibilityAdjustableAction { session.adjustVolume($0 == .increment ? 5 : -5) }
             }
         }
-        .background(Color.white.opacity(showsSlider ? 0.07 : 0), in: Capsule())
     }
 }
 
@@ -1475,18 +1486,20 @@ private struct TransportButtons: View {
 
     var body: some View {
         let isPlaying = session.model.state == .playing || session.model.state == .loading
-        HStack(spacing: 8) {
-            AppleTVIconButton(systemImage: "tortoise.fill", helpText: "Decrease speed ([)") {
+        HStack(spacing: 5) {
+            AppleTVIconButton(systemImage: "tortoise.fill", font: .system(size: 13, weight: .semibold),
+                              size: 28, helpText: "Decrease speed ([)") {
                 session.poke()
                 session.nudgeSpeed(-0.25)
             }
             .accessibilityLabel("Decrease speed")
             AppleTVIconButton(systemImage: isPlaying ? "pause.fill" : "play.fill",
-                              font: .system(size: 17, weight: .bold), size: 36,
+                              font: .system(size: 15, weight: .bold), size: 32,
                               helpText: "Play/Pause (Space)") { session.togglePlayPause() }
                 .background(Circle().fill(Color.white.opacity(0.12)))
                 .accessibilityLabel(isPlaying ? "Pause" : "Play")
-            AppleTVIconButton(systemImage: "hare.fill", helpText: "Increase speed (])") {
+            AppleTVIconButton(systemImage: "hare.fill", font: .system(size: 13, weight: .semibold),
+                              size: 28, helpText: "Increase speed (])") {
                 session.poke()
                 session.nudgeSpeed(0.25)
             }
@@ -1501,25 +1514,24 @@ private struct UtilityButtons: View {
 
     var body: some View {
         let container = session.container
-        // Mirrors the volume pill: same height and fill, flush with the duration label.
-        HStack(spacing: 4) {
+        HStack(spacing: 2) {
             if container.streamRecorder.isRecording, let engine = container.videoEngine {
                 NativeRecordButton(recorder: container.streamRecorder, engine: engine)
             }
-            AppleTVIconButton(systemImage: "rotate.right", font: .system(size: 14, weight: .semibold),
-                              size: 30, isActive: session.model.rotation != 0,
+            AppleTVIconButton(systemImage: "rotate.right", font: .system(size: 13, weight: .semibold),
+                              size: 26, isActive: session.model.rotation != 0,
                               helpText: "Rotate 90° (⌥⌘R)") { session.rotate(by: 90) }
                 .accessibilityLabel("Rotate video")
                 .accessibilityValue("\(session.model.rotation) degrees")
                 .disabled(container.videoEngine == nil)
             TrackMenu(session: session)
         }
-        .background(Color.white.opacity(0.07), in: Capsule())
     }
 }
 
 private struct TrackMenu: View {
     let session: PlayerSession
+    @State private var isHovering = false
 
     var body: some View {
         let model = session.model
@@ -1544,11 +1556,12 @@ private struct TrackMenu: View {
             }
         } label: {
             Image(systemName: "captions.bubble")
-                .font(.system(size: 14, weight: .semibold))
+                .font(.system(size: 13, weight: .semibold))
                 // Mint only while a subtitle track is selected.
                 .foregroundStyle(model.subtitleTracks.contains(where: \.isSelected)
                                  ? Aurora.mint : Color.white.opacity(0.88))
-                .frame(width: 30, height: 30)
+                .frame(width: 26, height: 26)
+                .background(Circle().fill(Color.white.opacity(isHovering ? 0.18 : 0)))
                 .contentShape(Circle())
         }
         // A plain button style keeps the label's own size and colour.
@@ -1556,6 +1569,10 @@ private struct TrackMenu: View {
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
+        // Same hover bloom as the neighbouring icon buttons.
+        .scaleEffect(isHovering ? 1.08 : 1)
+        .animation(.snappy(duration: 0.18), value: isHovering)
+        .onHover { isHovering = $0 }
         .help("Subtitles and Audio")
         .accessibilityLabel("Subtitles and Audio")
     }

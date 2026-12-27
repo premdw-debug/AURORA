@@ -49,7 +49,7 @@ struct AppleTVIconButton: View {
                         .fill(backgroundFill)
                 )
                 .scaleEffect(isHovering && !isDisabled ? 1.08 : 1.0)
-                .animation(.easeOut(duration: 0.14), value: isHovering)
+                .animation(.snappy(duration: 0.18), value: isHovering)
         }
         .buttonStyle(.plain)
         .disabled(isDisabled)
@@ -215,6 +215,8 @@ struct AppleTVScrubber: View {
 struct AppleTVVolumeSlider: View {
     let value: Double
     let maxValue: Double
+    var width: CGFloat = 78
+    var height: CGFloat = 18
     let onChange: (Double) -> Void
 
     @State private var isHovering = false
@@ -256,7 +258,7 @@ struct AppleTVVolumeSlider: View {
             )
             .animation(.easeOut(duration: 0.12), value: isHovering)
         }
-        .frame(width: 78, height: 18)
+        .frame(width: width, height: height)
     }
 }
 
