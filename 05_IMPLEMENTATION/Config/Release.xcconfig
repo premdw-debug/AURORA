@@ -1,0 +1,20 @@
+//
+//  Release.xcconfig
+//  AURORA — Aurora-Release (Release) configuration
+//
+
+#include "Base.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = local.aurora.release
+SWIFT_OPTIMIZATION_LEVEL = -O
+SWIFT_COMPILATION_MODE = wholemodule
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+ENABLE_TESTABILITY = NO
+VALIDATE_PRODUCT = YES
+
+// Direct DMG distribution security posture:
+// Replace CODE_SIGN_IDENTITY / DEVELOPMENT_TEAM with your Developer ID cert before Phase 8 notarization.
+ENABLE_HARDENED_RUNTIME = YES
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+OTHER_CODE_SIGN_FLAGS =

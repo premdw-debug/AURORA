@@ -1,0 +1,37 @@
+# macOS metadata
+.DS_Store
+__MACOSX/
+._*
+
+# Xcode / SwiftPM build artifacts
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Large test media & temporary handoff archives
+06_TESTING_AND_BENCHMARKS/poc_samples/
+AURORA_Inspector_Redesign_For_Claude.zip
+
+# Local internal planning, phase reports, and AI session docs (kept locally, excluded from GitHub)
+/00_PROJECT_OVERVIEW/
+/01_PRODUCT_DOCUMENTATION/
+/02_ARCHITECTURE/
+/03_PLANNING/
+/04_PHASE_REPORTS/
+/06_TESTING_AND_BENCHMARKS/
+/07_RELEASE_AND_DISTRIBUTION/
+/08_REFERENCES/
+/FILE_MANIFEST.md
+/GEMINI_HANDOFF.md
+/NEXT_STEPS.md
+/PROJECT_CHANGELOG.md
+/PROJECT_DECISIONS.md
+/PROJECT_STATUS.md
+/05_IMPLEMENTATION/README.md

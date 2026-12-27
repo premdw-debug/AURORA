@@ -1,0 +1,38 @@
+//
+//  Base.xcconfig
+//  AURORA — Shared macOS Apple Silicon (arm64) build settings
+//
+
+// Platform & architecture
+SDKROOT = macosx
+MACOSX_DEPLOYMENT_TARGET = 15.0
+SUPPORTED_PLATFORMS = macosx
+ARCHS = arm64
+EXCLUDED_ARCHS = x86_64
+ONLY_ACTIVE_ARCH = NO
+
+// Product metadata (working codename; finalize before Phase 8 release)
+PRODUCT_NAME = Aurora
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = Aurora
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.photography
+INFOPLIST_KEY_NSHumanReadableCopyright =
+INFOPLIST_KEY_NSScreenCaptureUsageDescription = Aurora uses Screen Recording only while you record a web live stream playing in the app.
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+
+// Swift 6 strict concurrency
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+SWIFT_EMIT_LOC_STRINGS = YES
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES
+
+// Security baseline (both Debug & Release)
+CODE_SIGN_ENTITLEMENTS = App/Resources/Aurora.entitlements
+ENABLE_APP_SANDBOX = YES
+ENABLE_HARDENED_RUNTIME = YES
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+CLANG_ENABLE_MODULES = YES
+CLANG_WARN_STRICT_PROTOTYPES = YES

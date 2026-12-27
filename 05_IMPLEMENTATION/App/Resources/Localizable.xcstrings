@@ -1,0 +1,2122 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "app.title": {
+      "comment": "Main application display title.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AURORA"
+          }
+        }
+      }
+    },
+    "common.cancel": {
+      "comment": "Cancel button title.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "empty.all_media.message": {
+      "comment": "Empty state description for the All Media view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a folder to build your library, or open individual files."
+          }
+        }
+      }
+    },
+    "empty.all_media.title": {
+      "comment": "Empty state title for the All Media view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Media Yet"
+          }
+        }
+      }
+    },
+    "empty.favorites.message": {
+      "comment": "Empty state description for the Favorites view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right-click a photo or video and choose Add to Favorites."
+          }
+        }
+      }
+    },
+    "empty.favorites.title": {
+      "comment": "Empty state title for the Favorites view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Favorites Yet"
+          }
+        }
+      }
+    },
+    "empty.hidden.message": {
+      "comment": "Empty state description for the Hidden vault view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right-click any photo or video and choose Hide to move it here."
+          }
+        }
+      }
+    },
+    "empty.hidden.title": {
+      "comment": "Empty state title for the Hidden vault view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Hidden Items"
+          }
+        }
+      }
+    },
+    "empty.recently_deleted.message": {
+      "comment": "Empty state description for the Recently Deleted vault view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted items stay here inside AURORA instead of moving to the macOS Bin."
+          }
+        }
+      }
+    },
+    "empty.recently_deleted.title": {
+      "comment": "Empty state title for the Recently Deleted vault view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recently Deleted is Empty"
+          }
+        }
+      }
+    },
+    "empty.opened_files.message": {
+      "comment": "Empty state description for the Opened Files view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop individual photos or videos here to view them without affecting your indexed folders."
+          }
+        }
+      }
+    },
+    "empty.opened_files.title": {
+      "comment": "Empty state title for the Opened Files view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Opened Files"
+          }
+        }
+      }
+    },
+    "empty.home.message": {
+      "comment": "Empty state description for the Home launcher.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop a folder, video, or image, or use Open and Open URL."
+          }
+        }
+      }
+    },
+    "empty.home.title": {
+      "comment": "Empty state title for the Home view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome to AURORA"
+          }
+        }
+      }
+    },
+    "empty.photos.message": {
+      "comment": "Empty state description for the Photos view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a folder containing photos, or open image files."
+          }
+        }
+      }
+    },
+    "empty.photos.title": {
+      "comment": "Empty state title for the Photos view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Photos Yet"
+          }
+        }
+      }
+    },
+    "empty.videos.message": {
+      "comment": "Empty state description for the Videos view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a folder containing videos, or open video files."
+          }
+        }
+      }
+    },
+    "empty.videos.title": {
+      "comment": "Empty state title for the Videos view.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Videos Yet"
+          }
+        }
+      }
+    },
+    "folder.browse_photos": {
+      "comment": "Context menu action to open supported photos inside an authorized folder.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse Photos"
+          }
+        }
+      }
+    },
+    "folder.browse_videos": {
+      "comment": "Context menu action to open supported videos inside an authorized folder.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse Videos"
+          }
+        }
+      }
+    },
+    "folder.remove": {
+      "comment": "Context menu action to remove an indexed folder from the catalog.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Folder"
+          }
+        }
+      }
+    },
+    "foundation.accessibility.window_label": {
+      "comment": "VoiceOver label for the main application window.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AURORA main window"
+          }
+        }
+      }
+    },
+    "home.action.open.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open files or folders (⌘O)"
+          }
+        }
+      }
+    },
+    "home.action.open.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chooses files or folders to open"
+          }
+        }
+      }
+    },
+    "home.action.open.shortcut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘O"
+          }
+        }
+      }
+    },
+    "home.action.open.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files or folders"
+          }
+        }
+      }
+    },
+    "home.action.open.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open…"
+          }
+        }
+      }
+    },
+    "home.action.open_url.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a media URL (⇧⌘O)"
+          }
+        }
+      }
+    },
+    "home.action.open_url.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens a sheet for entering a media URL"
+          }
+        }
+      }
+    },
+    "home.action.open_url.shortcut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇧⌘O"
+          }
+        }
+      }
+    },
+    "home.action.open_url.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct media stream"
+          }
+        }
+      }
+    },
+    "home.action.open_url.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open URL…"
+          }
+        }
+      }
+    },
+    "home.drop.accessibility.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop folders, videos, or photos anywhere to open them"
+          }
+        }
+      }
+    },
+    "home.drop.accessibility.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home, drop zone"
+          }
+        }
+      }
+    },
+    "home.drop.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag & drop folders, videos, or photos anywhere"
+          }
+        }
+      }
+    },
+    "home.drop.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop to Open"
+          }
+        }
+      }
+    },
+    "home.folder.accessibility.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browses the media in this folder"
+          }
+        }
+      }
+    },
+    "home.folder.accessibility.offline %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ folder, offline"
+          }
+        }
+      }
+    },
+    "home.folder.accessibility.online %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ folder, online"
+          }
+        }
+      }
+    },
+    "home.folder.count %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.hero.eyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest in your library"
+          }
+        }
+      }
+    },
+    "home.hero.eyebrow.recently_played": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recently played"
+          }
+        }
+      }
+    },
+    "home.hero.play": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "home.hero.view": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        }
+      }
+    },
+    "home.media.accessibility.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens in the viewer"
+          }
+        }
+      }
+    },
+    "home.media.accessibility.photo %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, photo"
+          }
+        }
+      }
+    },
+    "home.media.accessibility.video %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, video"
+          }
+        }
+      }
+    },
+    "home.section.favorites": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorites"
+          }
+        }
+      }
+    },
+    "home.section.favorites.see_all.accessibility": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all favorites"
+          }
+        }
+      }
+    },
+    "home.section.folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders"
+          }
+        }
+      }
+    },
+    "home.section.recent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent"
+          }
+        }
+      }
+    },
+    "home.section.recently_played": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recently Played"
+          }
+        }
+      }
+    },
+    "home.section.recent.see_all.accessibility": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all media"
+          }
+        }
+      }
+    },
+    "home.section.see_all": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See All"
+          }
+        }
+      }
+    },
+    "home.section.see_all.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the full list"
+          }
+        }
+      }
+    },
+    "home.summary.format %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "home.summary.photos %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld photos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.summary.videos %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld video"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld videos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.url.field.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Media URL"
+          }
+        }
+      }
+    },
+    "home.url.invalid_scheme": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a complete URL using http, https, rtsp, rtmp, mms, or file."
+          }
+        }
+      }
+    },
+    "home.url.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a direct media or stream URL."
+          }
+        }
+      }
+    },
+    "home.url.paste": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste"
+          }
+        }
+      }
+    },
+    "home.url.paste.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fills the field from the clipboard"
+          }
+        }
+      }
+    },
+    "home.url.placeholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://example.com/video.mp4"
+          }
+        }
+      }
+    },
+    "home.url.submit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "home.url.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open URL"
+          }
+        }
+      }
+    },
+    "home.wallpaper.blur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass blur"
+          }
+        }
+      }
+    },
+    "home.wallpaper.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wallpaper"
+          }
+        }
+      }
+    },
+    "home.wallpaper.choose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Image…"
+          }
+        }
+      }
+    },
+    "home.wallpaper.error": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That image couldn’t be loaded."
+          }
+        }
+      }
+    },
+    "home.wallpaper.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "home.wallpaper.visibility": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visibility"
+          }
+        }
+      }
+    },
+    "inspector.accessibility.label": {
+      "comment": "VoiceOver label for the inspector drawer.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspector panel"
+          }
+        }
+      }
+    },
+    "inspector.empty_selection": {
+      "comment": "Message shown in the inspector when no media item is selected.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a photo or video to view metadata."
+          }
+        }
+      }
+    },
+    "inspector.field.alpha": {
+      "comment": "Inspector field label for alpha channel.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alpha"
+          }
+        }
+      }
+    },
+    "inspector.field.aperture": {
+      "comment": "Inspector field label for aperture.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aperture"
+          }
+        }
+      }
+    },
+    "inspector.field.audio_codec": {
+      "comment": "Inspector field label for audio codec.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        }
+      }
+    },
+    "inspector.field.bit_depth": {
+      "comment": "Inspector field label for bit depth.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bit Depth"
+          }
+        }
+      }
+    },
+    "inspector.field.camera": {
+      "comment": "Inspector field label for camera make and model.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
+          }
+        }
+      }
+    },
+    "inspector.field.captured": {
+      "comment": "Inspector field label for capture date.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captured"
+          }
+        }
+      }
+    },
+    "inspector.field.color_space": {
+      "comment": "Inspector field label for color profile.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color"
+          }
+        }
+      }
+    },
+    "inspector.field.dimensions": {
+      "comment": "Inspector field label for pixel dimensions.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensions"
+          }
+        }
+      }
+    },
+    "inspector.field.dropped": {
+      "comment": "Inspector field label for dropped video frames.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dropped"
+          }
+        }
+      }
+    },
+    "inspector.field.duration": {
+      "comment": "Inspector field label for video duration.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        }
+      }
+    },
+    "inspector.field.focal_length": {
+      "comment": "Inspector field label for focal length.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focal"
+          }
+        }
+      }
+    },
+    "inspector.field.format": {
+      "comment": "Inspector field label for image format.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
+          }
+        }
+      }
+    },
+    "inspector.field.fps": {
+      "comment": "Inspector field label for video frame rate.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FPS"
+          }
+        }
+      }
+    },
+    "inspector.field.frames": {
+      "comment": "Inspector field label for frame count.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames"
+          }
+        }
+      }
+    },
+    "inspector.field.hwdec": {
+      "comment": "Inspector field label for active hardware decoder.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HW Decode"
+          }
+        }
+      }
+    },
+    "inspector.field.iso": {
+      "comment": "Inspector field label for ISO speed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ISO"
+          }
+        }
+      }
+    },
+    "inspector.field.lens": {
+      "comment": "Inspector field label for lens model.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lens"
+          }
+        }
+      }
+    },
+    "inspector.field.name": {
+      "comment": "Inspector field label for file name.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "inspector.field.shutter": {
+      "comment": "Inspector field label for shutter speed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shutter"
+          }
+        }
+      }
+    },
+    "inspector.field.size": {
+      "comment": "Inspector field label for file size.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
+    "inspector.field.transform": {
+      "comment": "Inspector field label for non-destructive transform.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        }
+      }
+    },
+    "inspector.field.video_codec": {
+      "comment": "Inspector field label for video codec.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codec"
+          }
+        }
+      }
+    },
+    "inspector.folder_count": {
+      "comment": "Displays the count of authorized indexed folders.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders: %lld"
+          }
+        }
+      }
+    },
+    "inspector.opened_photos": {
+      "comment": "Displays the count of photos decoded during the session.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opened: %lld"
+          }
+        }
+      }
+    },
+    "inspector.section.exif": {
+      "comment": "Inspector section heading for EXIF metadata.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EXIF & Camera"
+          }
+        }
+      }
+    },
+    "inspector.section.file": {
+      "comment": "Inspector section heading for file metadata.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Info"
+          }
+        }
+      }
+    },
+    "inspector.section.status": {
+      "comment": "Section heading for runtime status in the inspector.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engine Status"
+          }
+        }
+      }
+    },
+    "inspector.section.video": {
+      "comment": "Inspector section heading for video stream metadata.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video Stream"
+          }
+        }
+      }
+    },
+    "inspector.sqlite_unavailable": {
+      "comment": "Shown when the database fails to initialize.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SQLite unavailable"
+          }
+        }
+      }
+    },
+    "inspector.sqlite_version": {
+      "comment": "Displays the runtime SQLite version string.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SQLite %@"
+          }
+        }
+      }
+    },
+    "inspector.title": {
+      "comment": "Heading at the top of the inspector drawer.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspector"
+          }
+        }
+      }
+    },
+    "media.accessibility.favorite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "favorite"
+          }
+        }
+      }
+    },
+    "media.accessibility.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "file missing"
+          }
+        }
+      }
+    },
+    "media.action.favorite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Favorites"
+          }
+        }
+      }
+    },
+    "media.action.unfavorite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from Favorites"
+          }
+        }
+      }
+    },
+    "menu.hide_inspector": {
+      "comment": "Menu command to hide the inspector panel.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Inspector"
+          }
+        }
+      }
+    },
+    "menu.show_inspector": {
+      "comment": "Menu command to show the inspector panel.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Inspector"
+          }
+        }
+      }
+    },
+    "photo.error.folder_unavailable": {
+      "comment": "Shown when a folder bookmark is missing.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder bookmark is unavailable. Re-add the folder to restore access."
+          }
+        }
+      }
+    },
+    "photo.error.no_photos_in_folder": {
+      "comment": "Shown when a folder contains no supported images.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No supported image files were found in this folder."
+          }
+        }
+      }
+    },
+    "photo.error.title": {
+      "comment": "Title when a photo fails to decode.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to Open Media"
+          }
+        }
+      }
+    },
+    "photo.error.unsupported_selection": {
+      "comment": "Shown when selected files are unsupported or deferred.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected files are not supported image formats."
+          }
+        }
+      }
+    },
+    "photo.export": {
+      "comment": "Export photo button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        }
+      }
+    },
+    "photo.export.format": {
+      "comment": "Format picker label in export sheet.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
+          }
+        }
+      }
+    },
+    "photo.export.quality": {
+      "comment": "Quality slider label in export sheet.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quality"
+          }
+        }
+      }
+    },
+    "photo.export.save": {
+      "comment": "Confirm button in export sheet.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export…"
+          }
+        }
+      }
+    },
+    "photo.export.title": {
+      "comment": "Heading in export sheet.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Photo"
+          }
+        }
+      }
+    },
+    "photo.export.transform_note": {
+      "comment": "Note explaining non-destructive transform export.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your current rotation and flip will be baked into the exported copy. The original file is unchanged."
+          }
+        }
+      }
+    },
+    "photo.fit": {
+      "comment": "Fit to window zoom button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fit"
+          }
+        }
+      }
+    },
+    "photo.flip_horizontal": {
+      "comment": "Flip photo horizontally button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flip Horizontal"
+          }
+        }
+      }
+    },
+    "photo.flip_vertical": {
+      "comment": "Flip photo vertically button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flip Vertical"
+          }
+        }
+      }
+    },
+    "photo.frame_stepper": {
+      "comment": "Stepper for multi-page TIFF or animated image frames.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame"
+          }
+        }
+      }
+    },
+    "photo.fullscreen": {
+      "comment": "Toggle full-screen button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toggle Full Screen"
+          }
+        }
+      }
+    },
+    "photo.next": {
+      "comment": "Next photo button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Photo"
+          }
+        }
+      }
+    },
+    "photo.previous": {
+      "comment": "Previous photo button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous Photo"
+          }
+        }
+      }
+    },
+    "photo.reset_transform": {
+      "comment": "Reset rotation and flip button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset View Transform"
+          }
+        }
+      }
+    },
+    "photo.rotate_left": {
+      "comment": "Rotate photo counter-clockwise 90 degrees.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate Left"
+          }
+        }
+      }
+    },
+    "photo.rotate_right": {
+      "comment": "Rotate photo clockwise 90 degrees.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate Right"
+          }
+        }
+      }
+    },
+    "photo.zoom_in": {
+      "comment": "Zoom in button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom In"
+          }
+        }
+      }
+    },
+    "photo.zoom_out": {
+      "comment": "Zoom out button label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom Out"
+          }
+        }
+      }
+    },
+    "settings.placeholder.message": {
+      "comment": "Description in the placeholder Settings window.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library, appearance, and playback preferences will be added in upcoming phases."
+          }
+        }
+      }
+    },
+    "settings.placeholder.title": {
+      "comment": "Title in the placeholder Settings window.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AURORA Settings"
+          }
+        }
+      }
+    },
+    "sidebar.all_media": {
+      "comment": "Sidebar item for All Media.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Media"
+          }
+        }
+      }
+    },
+    "sidebar.collections.empty": {
+      "comment": "Placeholder shown under the Collections sidebar section.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No collections yet"
+          }
+        }
+      }
+    },
+    "sidebar.favorites": {
+      "comment": "Sidebar item for Favorites.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorites"
+          }
+        }
+      }
+    },
+    "sidebar.hidden": {
+      "comment": "Sidebar item for Hidden vault.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden"
+          }
+        }
+      }
+    },
+    "sidebar.recently_deleted": {
+      "comment": "Sidebar item for Recently Deleted vault.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recently Deleted"
+          }
+        }
+      }
+    },
+    "sidebar.opened_files": {
+      "comment": "Sidebar item for individually opened files.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opened Files"
+          }
+        }
+      }
+    },
+    "sidebar.folders.empty": {
+      "comment": "Placeholder shown under the Folders sidebar section.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No folders added"
+          }
+        }
+      }
+    },
+    "sidebar.home": {
+      "comment": "Sidebar item for Home.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "sidebar.photos": {
+      "comment": "Sidebar item for Photos.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        }
+      }
+    },
+    "sidebar.section.collections": {
+      "comment": "Sidebar section header for Collections.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collections"
+          }
+        }
+      }
+    },
+    "sidebar.section.folders": {
+      "comment": "Sidebar section header for Folders.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders"
+          }
+        }
+      }
+    },
+    "sidebar.section.library": {
+      "comment": "Sidebar section header for Library.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library"
+          }
+        }
+      }
+    },
+    "sidebar.videos": {
+      "comment": "Sidebar item for Videos.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videos"
+          }
+        }
+      }
+    },
+    "toolbar.add_folder": {
+      "comment": "Toolbar button label for adding a media folder.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Folder"
+          }
+        }
+      }
+    },
+    "toolbar.add_folder.accessibility": {
+      "comment": "VoiceOver label for the add folder button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add media folder"
+          }
+        }
+      }
+    },
+    "toolbar.inspector": {
+      "comment": "Toolbar button label for toggling the inspector.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspector"
+          }
+        }
+      }
+    },
+    "toolbar.inspector.accessibility": {
+      "comment": "VoiceOver label for the inspector toolbar toggle.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toggle inspector panel"
+          }
+        }
+      }
+    },
+    "toolbar.open_photos": {
+      "comment": "Toolbar button label for opening photos.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Photos"
+          }
+        }
+      }
+    },
+    "toolbar.open_photos.accessibility": {
+      "comment": "VoiceOver label for the open photos toolbar button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open photos"
+          }
+        }
+      }
+    },
+    "toolbar.open_videos": {
+      "comment": "Toolbar button label for opening videos.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Videos"
+          }
+        }
+      }
+    },
+    "toolbar.open_videos.accessibility": {
+      "comment": "VoiceOver label for the open videos toolbar button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open videos"
+          }
+        }
+      }
+    },
+    "video.audio_tracks": {
+      "comment": "Tooltip for audio track selector.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio Tracks"
+          }
+        }
+      }
+    },
+    "video.error.engine_unavailable": {
+      "comment": "Title when libmpv fails to initialize.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video Engine Unavailable"
+          }
+        }
+      }
+    },
+    "video.error.no_videos_in_folder": {
+      "comment": "Shown when a folder contains no supported videos.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No supported video files were found in this folder."
+          }
+        }
+      }
+    },
+    "video.error.title": {
+      "comment": "Title when video playback reports an error.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playback Error"
+          }
+        }
+      }
+    },
+    "video.error.unsupported_selection": {
+      "comment": "Shown when selected files are unsupported video formats.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected files are not supported video formats."
+          }
+        }
+      }
+    },
+    "video.loop": {
+      "comment": "Tooltip for loop toggle.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loop Video"
+          }
+        }
+      }
+    },
+    "video.mini_player": {
+      "comment": "Button/menu title to toggle the floating mini-player window.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toggle Mini-Player"
+          }
+        }
+      }
+    },
+    "video.mini_player.active": {
+      "comment": "Shown in main window while video plays in floating mini-player.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playing in Floating Mini-Player"
+          }
+        }
+      }
+    },
+    "video.mini_player.return": {
+      "comment": "Button to return video from mini-player back to main window.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return to Main Window"
+          }
+        }
+      }
+    },
+    "video.mute": {
+      "comment": "Tooltip for mute button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mute / Unmute"
+          }
+        }
+      }
+    },
+    "video.next": {
+      "comment": "Tooltip for next video button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Video"
+          }
+        }
+      }
+    },
+    "video.play_pause": {
+      "comment": "Tooltip for play/pause button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play / Pause"
+          }
+        }
+      }
+    },
+    "video.previous": {
+      "comment": "Tooltip for previous video button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous Video"
+          }
+        }
+      }
+    },
+    "video.skip_back": {
+      "comment": "Tooltip for 10-second rewind button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back 10 Seconds"
+          }
+        }
+      }
+    },
+    "video.skip_forward": {
+      "comment": "Tooltip for 10-second skip forward button.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forward 10 Seconds"
+          }
+        }
+      }
+    },
+    "video.speed": {
+      "comment": "Tooltip for playback speed selector.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playback Speed"
+          }
+        }
+      }
+    },
+    "video.subtitles": {
+      "comment": "Tooltip for subtitle track menu.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtitles"
+          }
+        }
+      }
+    },
+    "video.subtitles.load_external": {
+      "comment": "Menu option to load an external subtitle file.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load Subtitle File…"
+          }
+        }
+      }
+    },
+    "video.subtitles.off": {
+      "comment": "Menu option to turn subtitles off.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "menu.add_folder": {
+      "comment": "File menu item.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Folder…"
+          }
+        }
+      }
+    },
+    "toolbar.open_media": {
+      "comment": "Toolbar button for photos and videos.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Media"
+          }
+        }
+      }
+    },
+    "toolbar.open_media.help": {
+      "comment": "Tooltip.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open photos, videos or folders"
+          }
+        }
+      }
+    },
+    "toolbar.add_folder.help": {
+      "comment": "Tooltip.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a folder to the library"
+          }
+        }
+      }
+    },
+    "toolbar.open_url.help": {
+      "comment": "Tooltip.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a media URL"
+          }
+        }
+      }
+    },
+    "empty.action.add_folder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Folder…"
+          }
+        }
+      }
+    },
+    "empty.action.open_files": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Files…"
+          }
+        }
+      }
+    },
+    "empty.collection.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty Collection"
+          }
+        }
+      }
+    },
+    "empty.collection.message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items you add to this collection will appear here."
+          }
+        }
+      }
+    },
+    "empty.tag.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Tagged Items"
+          }
+        }
+      }
+    },
+    "empty.tag.message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos and videos with this tag will appear here."
+          }
+        }
+      }
+    },
+    "empty.smart.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Matching Items"
+          }
+        }
+      }
+    },
+    "empty.smart.message": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items that match this collection will appear here."
+          }
+        }
+      }
+    },
+    "home.action.webconnect.subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse and record live streams"
+          }
+        }
+      }
+    },
+    "home.action.webconnect.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens a live stream or web platform in WebConnect"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

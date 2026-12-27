@@ -1,0 +1,384 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00000000000000000000001 /* AuroraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001 /* AuroraApp.swift */; };
+		B00000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000002 /* ContentView.swift */; };
+		B00000000000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000003 /* Assets.xcassets */; };
+		B00000000000000000000004 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000004 /* Localizable.xcstrings */; };
+		B00000000000000000000005 /* AuroraCore in Frameworks */ = {isa = PBXBuildFile; productRef = S00000000000000000000001 /* AuroraCore */; };
+		B00000000000000000000006 /* AuroraDesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = S00000000000000000000002 /* AuroraDesignSystem */; };
+		B00000000000000000000007 /* FileAccessService in Frameworks */ = {isa = PBXBuildFile; productRef = S00000000000000000000003 /* FileAccessService */; };
+		B00000000000000000000008 /* AuroraDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = S00000000000000000000004 /* AuroraDatabase */; };
+		B00000000000000000000009 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000A /* AppContainer.swift */; };
+		B5000000000000000000000A /* AppContainer+VideoPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5000000000000000000000A /* AppContainer+VideoPlayer.swift */; };
+		B50000000000000000000009 /* AppContainer+OpenedFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000009 /* AppContainer+OpenedFiles.swift */; };
+		B50000000000000000000008 /* AppContainer+Vault.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000008 /* AppContainer+Vault.swift */; };
+		B50000000000000000000007 /* AppContainer+Organization.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000007 /* AppContainer+Organization.swift */; };
+		B50000000000000000000006 /* VideoResumeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000006 /* VideoResumeStore.swift */; };
+		B50000000000000000000005 /* AppModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000005 /* AppModels.swift */; };
+		B50000000000000000000004 /* ViewerTitlebarStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000004 /* ViewerTitlebarStyle.swift */; };
+		B50000000000000000000003 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000003 /* DetailView.swift */; };
+		B50000000000000000000002 /* InspectorViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000002 /* InspectorViews.swift */; };
+		B50000000000000000000001 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50000000000000000000001 /* SidebarView.swift */; };
+		B0000000000000000000000A /* PhotoViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000B /* PhotoViewerView.swift */; };
+		B0000000000000000000000B /* MediaImageEngine in Frameworks */ = {isa = PBXBuildFile; productRef = S00000000000000000000005 /* MediaImageEngine */; };
+		B0000000000000000000000C /* VideoPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000C /* VideoPlayerView.swift */; };
+		B0000000000000000000000D /* MiniPlayerWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000D /* MiniPlayerWindowController.swift */; };
+		B0000000000000000000000E /* MediaVideoEngine in Frameworks */ = {isa = PBXBuildFile; productRef = S00000000000000000000006 /* MediaVideoEngine */; };
+		B0000000000000000000000F /* PlayerChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000E /* PlayerChrome.swift */; };
+		B00000000000000000000010 /* MediaGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000F /* MediaGridView.swift */; };
+		B00000000000000000000011 /* AuroraIndexing in Frameworks */ = {isa = PBXBuildFile; productRef = S00000000000000000000007 /* AuroraIndexing */; };
+		B00000000000000000000012 /* HomeLauncherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000010 /* HomeLauncherView.swift */; };
+		B00000000000000000000013 /* OrganizationViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000011 /* OrganizationViews.swift */; };
+		B00000000000000000000014 /* AdvancedToolsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000012 /* AdvancedToolsViews.swift */; };
+		B00000000000000000000015 /* VaultAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000013 /* VaultAuthService.swift */; };
+		B00000000000000000000016 /* StreamURLRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000014 /* StreamURLRouter.swift */; };
+		B00000000000000000000090 /* Discovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000090 /* Discovery.swift */; };
+		B00000000000000000000017 /* StreamAdBlocker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000015 /* StreamAdBlocker.swift */; };
+		B00000000000000000000018 /* StreamRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000016 /* StreamRecorder.swift */; };
+		B00000000000000000000019 /* WebStreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000017 /* WebStreamView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F00000000000000000000001 /* AuroraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuroraApp.swift; sourceTree = "<group>"; };
+		F00000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F00000000000000000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F00000000000000000000004 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		F00000000000000000000005 /* Aurora.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Aurora.entitlements; sourceTree = "<group>"; };
+		F00000000000000000000006 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		F00000000000000000000007 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		F00000000000000000000008 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		F00000000000000000000009 /* Aurora.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aurora.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0000000000000000000000A /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
+		F5000000000000000000000A /* AppContainer+VideoPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppContainer+VideoPlayer.swift"; sourceTree = "<group>"; };
+		F50000000000000000000009 /* AppContainer+OpenedFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppContainer+OpenedFiles.swift"; sourceTree = "<group>"; };
+		F50000000000000000000008 /* AppContainer+Vault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppContainer+Vault.swift"; sourceTree = "<group>"; };
+		F50000000000000000000007 /* AppContainer+Organization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppContainer+Organization.swift"; sourceTree = "<group>"; };
+		F50000000000000000000006 /* VideoResumeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoResumeStore.swift; sourceTree = "<group>"; };
+		F50000000000000000000005 /* AppModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModels.swift; sourceTree = "<group>"; };
+		F50000000000000000000004 /* ViewerTitlebarStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerTitlebarStyle.swift; sourceTree = "<group>"; };
+		F50000000000000000000003 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
+		F50000000000000000000002 /* InspectorViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspectorViews.swift; sourceTree = "<group>"; };
+		F50000000000000000000001 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		F0000000000000000000000B /* PhotoViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoViewerView.swift; sourceTree = "<group>"; };
+		F0000000000000000000000C /* VideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoPlayerView.swift; sourceTree = "<group>"; };
+		F0000000000000000000000D /* MiniPlayerWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerWindowController.swift; sourceTree = "<group>"; };
+		F0000000000000000000000E /* PlayerChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerChrome.swift; sourceTree = "<group>"; };
+		F0000000000000000000000F /* MediaGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaGridView.swift; sourceTree = "<group>"; };
+		F00000000000000000000010 /* HomeLauncherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeLauncherView.swift; sourceTree = "<group>"; };
+		F00000000000000000000011 /* OrganizationViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrganizationViews.swift; sourceTree = "<group>"; };
+		F00000000000000000000012 /* AdvancedToolsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedToolsViews.swift; sourceTree = "<group>"; };
+		F00000000000000000000013 /* VaultAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultAuthService.swift; sourceTree = "<group>"; };
+		F00000000000000000000014 /* StreamURLRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamURLRouter.swift; sourceTree = "<group>"; };
+		F00000000000000000000090 /* Discovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Discovery.swift; sourceTree = "<group>"; };
+		F00000000000000000000015 /* StreamAdBlocker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamAdBlocker.swift; sourceTree = "<group>"; };
+		F00000000000000000000016 /* StreamRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamRecorder.swift; sourceTree = "<group>"; };
+		F00000000000000000000017 /* WebStreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebStreamView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D00000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000005 /* AuroraCore in Frameworks */,
+				B00000000000000000000006 /* AuroraDesignSystem in Frameworks */,
+				B00000000000000000000007 /* FileAccessService in Frameworks */,
+				B00000000000000000000008 /* AuroraDatabase in Frameworks */,
+				B0000000000000000000000B /* MediaImageEngine in Frameworks */,
+				B0000000000000000000000E /* MediaVideoEngine in Frameworks */,
+				B00000000000000000000011 /* AuroraIndexing in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G00000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G00000000000000000000002 /* App */,
+				G00000000000000000000004 /* Config */,
+				G00000000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G00000000000000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000001 /* AuroraApp.swift */,
+				F0000000000000000000000A /* AppContainer.swift */,
+				F5000000000000000000000A /* AppContainer+VideoPlayer.swift */,
+				F50000000000000000000009 /* AppContainer+OpenedFiles.swift */,
+				F50000000000000000000008 /* AppContainer+Vault.swift */,
+				F50000000000000000000007 /* AppContainer+Organization.swift */,
+				F50000000000000000000006 /* VideoResumeStore.swift */,
+				F50000000000000000000005 /* AppModels.swift */,
+				F50000000000000000000004 /* ViewerTitlebarStyle.swift */,
+				F50000000000000000000003 /* DetailView.swift */,
+				F50000000000000000000002 /* InspectorViews.swift */,
+				F50000000000000000000001 /* SidebarView.swift */,
+				F00000000000000000000002 /* ContentView.swift */,
+				F0000000000000000000000B /* PhotoViewerView.swift */,
+				F0000000000000000000000C /* VideoPlayerView.swift */,
+				F0000000000000000000000D /* MiniPlayerWindowController.swift */,
+				F0000000000000000000000E /* PlayerChrome.swift */,
+				F0000000000000000000000F /* MediaGridView.swift */,
+				F00000000000000000000010 /* HomeLauncherView.swift */,
+				F00000000000000000000011 /* OrganizationViews.swift */,
+				F00000000000000000000012 /* AdvancedToolsViews.swift */,
+				F00000000000000000000013 /* VaultAuthService.swift */,
+				F00000000000000000000014 /* StreamURLRouter.swift */,
+				F00000000000000000000090 /* Discovery.swift */,
+				F00000000000000000000015 /* StreamAdBlocker.swift */,
+				F00000000000000000000016 /* StreamRecorder.swift */,
+				F00000000000000000000017 /* WebStreamView.swift */,
+				G00000000000000000000003 /* Resources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000003 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000003 /* Assets.xcassets */,
+				F00000000000000000000004 /* Localizable.xcstrings */,
+				F00000000000000000000005 /* Aurora.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000004 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000006 /* Base.xcconfig */,
+				F00000000000000000000007 /* Debug.xcconfig */,
+				F00000000000000000000008 /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		G00000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000009 /* Aurora.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000009 /* AURORA */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00000000000000000000002 /* Build configuration list for PBXNativeTarget "AURORA" */;
+			buildPhases = (
+				D00000000000000000000002 /* Sources */,
+				D00000000000000000000001 /* Frameworks */,
+				D00000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AURORA;
+			packageProductDependencies = (
+				S00000000000000000000001 /* AuroraCore */,
+				S00000000000000000000002 /* AuroraDesignSystem */,
+				S00000000000000000000003 /* FileAccessService */,
+				S00000000000000000000004 /* AuroraDatabase */,
+				S00000000000000000000005 /* MediaImageEngine */,
+				S00000000000000000000006 /* MediaVideoEngine */,
+				S00000000000000000000007 /* AuroraIndexing */,
+			);
+			productName = AURORA;
+			productReference = F00000000000000000000009 /* Aurora.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					A00000000000000000000009 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+				};
+			};
+			buildConfigurationList = C00000000000000000000001 /* Build configuration list for PBXProject "Aurora" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G00000000000000000000001;
+			packageReferences = (
+				L00000000000000000000001 /* XCLocalSwiftPackageReference "Packages" */,
+			);
+			productRefGroup = G00000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000009 /* AURORA */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D00000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000003 /* Assets.xcassets in Resources */,
+				B00000000000000000000004 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D00000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000001 /* AuroraApp.swift in Sources */,
+				B00000000000000000000009 /* AppContainer.swift in Sources */,
+				B5000000000000000000000A /* AppContainer+VideoPlayer.swift in Sources */,
+				B50000000000000000000009 /* AppContainer+OpenedFiles.swift in Sources */,
+				B50000000000000000000008 /* AppContainer+Vault.swift in Sources */,
+				B50000000000000000000007 /* AppContainer+Organization.swift in Sources */,
+				B50000000000000000000006 /* VideoResumeStore.swift in Sources */,
+				B50000000000000000000005 /* AppModels.swift in Sources */,
+				B50000000000000000000004 /* ViewerTitlebarStyle.swift in Sources */,
+				B50000000000000000000003 /* DetailView.swift in Sources */,
+				B50000000000000000000002 /* InspectorViews.swift in Sources */,
+				B50000000000000000000001 /* SidebarView.swift in Sources */,
+				B00000000000000000000002 /* ContentView.swift in Sources */,
+				B0000000000000000000000A /* PhotoViewerView.swift in Sources */,
+				B0000000000000000000000C /* VideoPlayerView.swift in Sources */,
+				B0000000000000000000000D /* MiniPlayerWindowController.swift in Sources */,
+				B0000000000000000000000F /* PlayerChrome.swift in Sources */,
+				B00000000000000000000010 /* MediaGridView.swift in Sources */,
+				B00000000000000000000012 /* HomeLauncherView.swift in Sources */,
+				B00000000000000000000013 /* OrganizationViews.swift in Sources */,
+				B00000000000000000000014 /* AdvancedToolsViews.swift in Sources */,
+				B00000000000000000000015 /* VaultAuthService.swift in Sources */,
+				B00000000000000000000016 /* StreamURLRouter.swift in Sources */,
+				B00000000000000000000090 /* Discovery.swift in Sources */,
+				B00000000000000000000017 /* StreamAdBlocker.swift in Sources */,
+				B00000000000000000000018 /* StreamRecorder.swift in Sources */,
+				B00000000000000000000019 /* WebStreamView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E00000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F00000000000000000000007 /* Debug.xcconfig */;
+			buildSettings = {
+				PRODUCT_NAME = AURORA;
+			};
+			name = Debug;
+		};
+		E00000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F00000000000000000000008 /* Release.xcconfig */;
+			buildSettings = {
+				PRODUCT_NAME = AURORA;
+			};
+			name = Release;
+		};
+		E00000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F00000000000000000000007 /* Debug.xcconfig */;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+			};
+			name = Debug;
+		};
+		E00000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F00000000000000000000008 /* Release.xcconfig */;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C00000000000000000000001 /* Build configuration list for PBXProject "Aurora" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E00000000000000000000001 /* Debug */,
+				E00000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00000000000000000000002 /* Build configuration list for PBXNativeTarget "AURORA" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E00000000000000000000003 /* Debug */,
+				E00000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		L00000000000000000000001 /* XCLocalSwiftPackageReference "Packages" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		S00000000000000000000001 /* AuroraCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AuroraCore;
+		};
+		S00000000000000000000002 /* AuroraDesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AuroraDesignSystem;
+		};
+		S00000000000000000000003 /* FileAccessService */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FileAccessService;
+		};
+		S00000000000000000000004 /* AuroraDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AuroraDatabase;
+		};
+		S00000000000000000000005 /* MediaImageEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MediaImageEngine;
+		};
+		S00000000000000000000006 /* MediaVideoEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MediaVideoEngine;
+		};
+		S00000000000000000000007 /* AuroraIndexing */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AuroraIndexing;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = P00000000000000000000001 /* Project object */;
+}

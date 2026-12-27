@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check catalog SQL migrations
+        run: python3 05_IMPLEMENTATION/Tools/Check-Catalog.py
+
+      - name: Install mpv via Homebrew
+        run: brew install mpv
+
+      - name: Run package tests and Debug/Release builds
+        run: 05_IMPLEMENTATION/Tools/Verify-on-Mac.command
