@@ -132,9 +132,9 @@ struct DetailView: View {
             title: title,
             message: message,
             primaryTitle: canAddFolder ? String(localized: "empty.action.add_folder", bundle: .main) : nil,
-            primaryAction: canAddFolder ? { container.addFoldersFromPanel() } : nil,
+            primaryAction: canAddFolder ? { @MainActor [container] in container.addFoldersFromPanel() } : nil,
             secondaryTitle: canOpenFiles ? String(localized: "empty.action.open_files", bundle: .main) : nil,
-            secondaryAction: canOpenFiles ? { container.openUnifiedFromPanel() } : nil,
+            secondaryAction: canOpenFiles ? { @MainActor [container] in container.openUnifiedFromPanel() } : nil,
             footnote: canOpenFiles ? String(localized: "home.drop.hint", bundle: .main) : nil
         )
         .libraryFileDrop(container: container, isEnabled: canOpenFiles)

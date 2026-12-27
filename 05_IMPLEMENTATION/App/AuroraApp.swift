@@ -373,10 +373,9 @@ final class DockIconAppearanceSync {
         appearanceObservation = NSApplication.shared.observe(
             \.effectiveAppearance,
             options: [.new]
-        ) { [weak self] app, _ in
-            let appearance = app.effectiveAppearance
+        ) { [weak self] _, _ in
             Task { @MainActor [weak self] in
-                self?.apply(for: appearance)
+                self?.apply(for: NSApplication.shared.effectiveAppearance)
             }
         }
     }
