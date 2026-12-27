@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a crash, build failure, playback issue, or unexpected behavior in AURORA.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! Please fill in the details below so we can reproduce it.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open AURORA...
+        2. Select...
+        3. Observe...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: macOS, Mac model & Xcode / Homebrew versions
+      placeholder: "e.g., macOS 15.x / MacBook Air M4 / Xcode 16.x / mpv 0.42.0"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or crash output (optional)
+      render: text

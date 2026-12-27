@@ -4,10 +4,16 @@ import CoreImage
 import CoreImage.CIFilterBuiltins
 import Foundation
 
+/// `@unchecked Sendable` wrapper so `CIContext` (thread-safe per Apple docs) compiles cleanly on both macOS 15 and newer SDKs.
+private final class CIContextBox: @unchecked Sendable {
+    let context = CIContext(options: [.useSoftwareRenderer: false])
+}
+
 /// Non-destructive Core Image adjustment, crop, and optional RAW tuning engine.
 /// Never mutates original files on disk.
 public enum ImageAdjustmentEngine {
-    private static let ciContext = CIContext(options: [.useSoftwareRenderer: false])
+    private static let ciContextBox = CIContextBox()
+    private static var ciContext: CIContext { ciContextBox.context }
 
     /// Returns `true` when the URL has a recognized Camera RAW extension.
     public static func isRAWURL(_ url: URL) -> Bool {

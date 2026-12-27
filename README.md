@@ -1,61 +1,104 @@
-# AURORA
+<div align="center">
+  <img src="05_IMPLEMENTATION/App/Resources/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" alt="AURORA app icon" width="112" height="112">
+  <h1>AURORA</h1>
+  <p><strong>A fast, local-first native macOS media workspace built with Swift 6, SwiftUI, AppKit, GRDB, and libmpv.</strong></p>
+  <p>
+    <a href="https://github.com/premdw-debug/AURORA/actions/workflows/ci.yml"><img src="https://github.com/premdw-debug/AURORA/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <img src="https://img.shields.io/badge/macOS-15.0%2B-000000?logo=apple" alt="macOS 15.0+">
+    <img src="https://img.shields.io/badge/Apple_Silicon-arm64-555555" alt="Apple Silicon arm64">
+    <img src="https://img.shields.io/badge/Swift-6.1%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.1+">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue" alt="License: GPL-3.0"></a>
+  </p>
+</div>
 
-A native, local-first macOS media application combining a Photo Viewer, `libmpv` Video Player, Media Library & Organizer, Vault, and Web Stream Player in a single Swift 6 + SwiftUI desktop workspace.
-
-> **License:** **GPL-3.0-or-later** ([`LICENSE`](LICENSE); third-party inventory in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)).
+AURORA brings a **Photo Viewer**, **`libmpv` Video Player**, **Folder-First Media Library**, **Vault**, and **Web Stream Player** together in one native Apple Silicon app — with zero accounts, zero telemetry, and no forced library import.
 
 ---
 
-## Features
+## Key Capabilities
 
-1. **Photo Viewer** — instant opening, smooth zoom/pan/gestures, EXIF/color inspection, non-destructive Core Image & `CIRAWFilter` RAW adjustments, slideshow mode, and lossless-preserving export.
-2. **Video Player** — `libmpv` (FFmpeg + VideoToolbox zero-copy HW decode via `CAOpenGLLayer`), embedded/external SRT and ASS/SSA subtitles, multi-track audio, speed `0.25x–16x`, A/V & subtitle sync, Quick Settings sidebar, **Open URL…** direct streaming, and a **Floating Always-On-Top Mini-Player Window**.
-3. **Web Stream Player & Recording** — isolated `.nonPersistent()` `WKWebView` with multi-list ad/tracker blocking and user-initiated ScreenCaptureKit stream recording (does not overwrite existing files).
-4. **Unified Local Media Library & Organizer** — folder-first browsing without forced import, GRDB + SQLite (WAL + FTS5 + `secure_delete`), `v5_removed_items` tombstones (removed items stay gone on rescan until their top-level folder is removed and re-added), `FSEvents` live watching, on-device Vision OCR/classification search, favorites, ratings, collections, smart collections, tags, exact duplicate detection, batch rename/convert, contact sheets, and customizable shortcuts (including `⌘C` copy file URLs and `⌘D` move to Recently Deleted in the grid).
-5. **Vault** — separate password (PBKDF2-HMAC-SHA256 in Keychain) and biometric-only Touch ID gate for **Hidden** and **Recently Deleted**. *(Note: original media files, SQLite catalog metadata, and disk JPEG thumbnails are not encrypted.)*
+| Area | Highlights |
+| --- | --- |
+| **Photo Viewer** | Instant decoding (`ImageIO`), smooth zoom/pan/gestures, EXIF & color inspection, multi-frame TIFF/GIF/WebP stepping, slideshow mode, and non-destructive Core Image + `CIRAWFilter` RAW adjustments with lossless-preserving export (`JPEG`/`PNG`/`HEIC`/`TIFF`). |
+| **Video Player** | Broad codec/container playback via `libmpv` (`FFmpeg` + zero-copy `VideoToolbox` hardware decode on `CAOpenGLLayer`), embedded/external SRT & ASS/SSA subtitles, multi-track audio, speed `0.25x–16x`, A/V & subtitle sync, Quick Settings sidebar, **Open URL…** streaming, and a **Floating Always-On-Top Mini-Player Window**. |
+| **Web Stream & Recording** | Sandboxed `.nonPersistent()` `WKWebView` with multi-list ad/tracker blocking and user-initiated **ScreenCaptureKit** stream recording (never overwrites existing files). |
+| **Folder-First Library** | Browse folders directly without copying originals; **GRDB + SQLite** (WAL, FTS5, `PRAGMA secure_delete`), `v5_removed_items` tombstones (removed items stay gone on rescan until their top-level folder is removed & re-added), `FSEvents` live watching, on-device Vision OCR & image classification search, favorites, 5-star ratings, collections, smart collections, tags, exact SHA-256 duplicate finder, batch rename/convert, and PDF/PNG contact sheets. |
+| **Vault** | Independent Keychain PBKDF2-HMAC-SHA256 password and biometric-only Touch ID gate for **Hidden** and **Recently Deleted** *(does not fall back to the macOS login password)*. |
+| **Keyboard-First UX** | Command Palette (`⌘K`) and customizable shortcuts in **Settings → Shortcuts** (`⌘,`), including `⌘C` to copy selected file URLs and `⌘D` to move items to Recently Deleted. |
 
-## Tech Stack
+---
+
+## Architecture & Tech Stack
 
 | Layer | Selection |
 | --- | --- |
 | **Platform** | macOS (`MACOSX_DEPLOYMENT_TARGET = 15.0` source baseline) · Apple Silicon (`arm64`) |
 | **Language & UI** | Swift 6 (`SWIFT_STRICT_CONCURRENCY = complete`) · SwiftUI (`@Observable`) · AppKit bridges |
-| **Images** | `ImageIO` + `Core Image` (`CIRAWFilter`) + `Metal` |
-| **Video** | `libmpv` (`mpv 0.42.0_1`) + `FFmpeg 9.1_1` + `VideoToolbox` (isolated behind `MediaVideoEngine`) |
-| **Persistence** | `GRDB.swift 7.12.1` (MIT) + SQLite (WAL + FTS5 + `secure_delete`) |
+| **Imaging** | `ImageIO` · `Core Image` (`CIRAWFilter`) · `Metal` · `Vision` |
+| **Video** | `libmpv` (`CLibMPV` + `MediaVideoEngine`) · `FFmpeg` · `VideoToolbox` |
+| **Storage** | `GRDB.swift 7.12.1` (MIT) · SQLite (WAL + FTS5 + `secure_delete`) |
+| **Packages** | `AuroraCore`, `AuroraDesignSystem`, `FileAccessService`, `AuroraDatabase`, `MediaImageEngine`, `MediaVideoEngine`, `AuroraIndexing`, `CLibMPV` |
+
+---
 
 ## Build & Run from Source
 
 ### Prerequisites
-- Apple Silicon Mac with full **Xcode** (Swift 6.1+)
-- Homebrew `mpv` installed under `/opt/homebrew`:
+- Apple Silicon Mac (`arm64`)
+- **macOS 15.0+** and full **Xcode** (with Swift `6.1+`)
+- Native Apple Silicon Homebrew `mpv` under `/opt/homebrew`:
   ```bash
   brew install mpv
   ```
 
-### Commands
+### CLI Verification & Launch
 ```bash
-# 1. Smoke-test catalog SQL migrations (v1-v5) in memory
+# 1. Smoke-test catalog SQL migrations (v1-v5), triggers, and FTS5 integrity in memory
 python3 05_IMPLEMENTATION/Tools/Check-Catalog.py
 
-# 2. Run all 60 Swift package tests + clean Debug and Release builds
+# 2. Run all 60 Swift package tests + clean Debug and Release Xcode builds
 05_IMPLEMENTATION/Tools/Verify-on-Mac.command
 
-# 3. Build and launch Aurora (Debug)
+# 3. Build and launch AURORA (Aurora-Dev)
 05_IMPLEMENTATION/Tools/Launch-Aurora.command
 ```
 
-You can also open `05_IMPLEMENTATION/Aurora.xcodeproj`, select the **Aurora-Dev** scheme on **My Mac**, and press `⌘R`.
+Or open [`05_IMPLEMENTATION/Aurora.xcodeproj`](05_IMPLEMENTATION/Aurora.xcodeproj), select the **`Aurora-Dev`** scheme and **My Mac**, and press **`⌘R`**.
 
-## Distribution Notes
+---
 
-- **Source builds** run against your local `brew install mpv` without Apple Developer signing.
-- **DMG packaging** (`05_IMPLEMENTATION/Tools/Package-DMG.sh`) bundles `libmpv` and its dependencies with `dylibbundler`, verifies rpaths and entitlements, and signs/notarizes with your Developer ID certificate + `notarytool` keychain profile.
-- **macOS 15 note:** Current Homebrew `mpv` bottles target macOS `27.0`/`27.2`, while the app targets `15.0`. To distribute a prebuilt DMG that runs on macOS 15, rebuild `mpv`/`FFmpeg` targeting `15.0` first.
-- **GPL-3.0 notice:** Because Homebrew `FFmpeg` is built with `--enable-gpl --enable-version3 --enable-libx264 --enable-libx265`, distributed binary DMGs must comply with GPL-3.0 (include corresponding source, build scripts, and [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)).
+## Privacy & Security Transparency
+
+- **Local-first by design:** No accounts, no analytics, no telemetry, and no ad SDKs. Outbound networking (`com.apple.security.network.client`) is used only for user-initiated **Open URL…** and **WebConnect…** stream playback inside an ephemeral `.nonPersistent()` WebKit data store.
+- **Vault boundaries:** The Vault gates access to **Hidden** and **Recently Deleted** inside the app UI. Original media files on disk, SQLite catalog metadata (`catalog.sqlite` and migration backups), and cached JPEG thumbnails are **not encrypted** — do not treat AURORA's Vault as disk encryption against someone with filesystem access to your Mac user account.
+- **Reporting vulnerabilities:** See [`SECURITY.md`](SECURITY.md).
+
+---
+
+## Distribution & License Notes
+
+- **License:** AURORA is licensed under the **GNU General Public License v3.0 or later** ([`LICENSE`](LICENSE)).
+- **Third-party licenses:** See [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) for the full audited inventory (`GRDB.swift 7.12.1` and all 42 transitive Homebrew formulas).
+- **Prebuilt DMG packaging:** [`05_IMPLEMENTATION/Tools/Package-DMG.sh`](05_IMPLEMENTATION/Tools/Package-DMG.sh) bundles `libmpv` and its 50 dylibs via `dylibbundler`, strips `/opt/homebrew` and duplicate/escaping `LC_RPATH` entries, validates entitlements (`get-task-allow` absent), and signs/notarizes with your Developer ID certificate + `notarytool` keychain profile.
+  - **macOS 15 compatibility note:** Homebrew bottles on newer macOS versions may embed `minos 27.0`/`27.2`. To distribute a DMG that runs on macOS 15.0+, rebuild `mpv` and `FFmpeg` targeting `15.0` first.
+  - **GPL-3.0 compliance:** Any distributed binary DMG linking Homebrew's `--enable-gpl --enable-version3` `FFmpeg` must include corresponding source, build scripts, and [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+
+---
 
 ## Repository Layout
 
-- [`05_IMPLEMENTATION/`](05_IMPLEMENTATION) — Xcode project (`Aurora.xcodeproj`), `App/` target, `Packages/` (8 SPM targets + 7 test suites), `Config/`, and `Tools/`
-- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — GitHub Actions CI (`Check-Catalog.py` + `Verify-on-Mac.command` on `macos-15`)
-- [`LICENSE`](LICENSE) & [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) — GPL-3.0 license and full dependency license audit
+```text
+.
+├── .github/                  # CI workflow, issue forms, and PR template
+├── 05_IMPLEMENTATION/
+│   ├── App/                  # SwiftUI & AppKit app target + Resources (entitlements, localization, assets)
+│   ├── Aurora.xcodeproj/     # Xcode project & shared schemes (Aurora-Dev, Aurora-Release)
+│   ├── Config/               # Base, Debug, and Release .xcconfig files
+│   ├── Packages/             # Local Swift packages (8 library/system targets, 7 Swift Testing suites)
+│   └── Tools/                # Check-Catalog.py, Verify-on-Mac.command, Launch-Aurora.command, Package-DMG.sh
+├── CONTRIBUTING.md
+├── LICENSE                   # GNU GPL v3.0
+├── README.md
+├── SECURITY.md
+└── THIRD_PARTY_LICENSES.md
+```
