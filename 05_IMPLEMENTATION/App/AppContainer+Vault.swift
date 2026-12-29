@@ -129,6 +129,10 @@ extension AppContainer {
 
     func moveToRecentlyDeleted(_ item: MediaLibraryItem) {
         let sourceURL = item.url.standardizedFileURL
+        guard !isCloudURL(sourceURL) else {
+            lastErrorMessage = "Cloud items can't be moved to Recently Deleted here."
+            return
+        }
         guard let db = database, let mediaID = mediaRecordsByURL[sourceURL]?.id else {
             lastErrorMessage = "Only indexed library items can be moved to Recently Deleted."
             return
@@ -167,6 +171,10 @@ extension AppContainer {
 
     func hideMediaItem(_ item: MediaLibraryItem) {
         let sourceURL = item.url.standardizedFileURL
+        guard !isCloudURL(sourceURL) else {
+            lastErrorMessage = "Cloud items can't be hidden here."
+            return
+        }
         guard let db = database, let mediaID = mediaRecordsByURL[sourceURL]?.id else {
             lastErrorMessage = "Only indexed library items can be hidden."
             return

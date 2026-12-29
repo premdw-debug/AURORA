@@ -4,6 +4,7 @@ import CoreImage
 import CoreImage.CIFilterBuiltins
 import AuroraDatabase
 import AVFoundation
+import FileAccessService
 import ImageIO
 import SwiftUI
 import Vision
@@ -13,6 +14,10 @@ private actor LibraryAnalysis {
         let url = URL(fileURLWithPath: item.path)
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        // Never trigger bulk downloads of unmaterialized cloud stubs during background analysis.
+        if CloudHydrationState.state(for: url) == .notDownloaded {
+            throw CocoaError(.fileReadUnknown)
+        }
         if !item.photo {
             let fields = try await AVURLAsset(url: url).loadMetadata(for: .quickTimeMetadata)
             let field = AVMetadataItem.metadataItems(from: fields, filteredByIdentifier: .quickTimeMetadataContentIdentifier).first

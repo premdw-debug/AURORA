@@ -2,6 +2,24 @@
 
 All notable public releases of **AURORA** are documented in this file.
 
+## [0.1.2] - 2026-12-29
+
+### Added
+- **Google Drive / Cloud Folder Access (Option A):** Added `CloudStoragePathClassifier`, `CloudHydrationState`, `FolderPicker.chooseCloudFolder()`, live `ConnectivityMonitor` (`NWPathMonitor`), sidebar `+` menu (`Add Local Folder…` / `Add Google Drive…`), offline guards preventing false missing-file marks, and stub-safe indexing/duplicate-detection checks (`65/65` package tests passing).
+
+### Changed
+- Moved the play/pause HUD to the top capsule and shared `AppleTVGlassSurface` Liquid Glass styling (`36c3ad9`).
+- Updated `VideoPlayerView` to dynamically flip timeline hover previews downward and keep the top HUD clear when the OSC is docked at the top or dragged near the top edge.
+- Updated version to `0.1.2` (build `3`).
+
+### Fixed
+- Guarded singular `moveToRecentlyDeleted(_:)` and `hideMediaItem(_:)` in `AppContainer+Vault.swift` against cloud URLs.
+- Skipped `.notDownloaded` cloud stubs during Vision Discovery analysis (`Discovery.swift`) to avoid triggering bulk downloads.
+
+### Release Asset
+- `Aurora-0.1.2-arm64.dmg` (`36,699,599` bytes, ad-hoc signed / not notarized)
+- SHA-256: `4a30ee0452cf49f8ae9570055023b86bd1545ca7d5c888f5fbe6b62dcfd830b0`
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed
