@@ -1,4 +1,5 @@
 import CryptoKit
+import FileAccessService
 import Foundation
 
 /// Group of files verified to have identical full-file SHA-256 content.
@@ -57,6 +58,8 @@ public enum DuplicateDetector: Sendable {
         for (index, rawURL) in urls.enumerated() {
             let url = rawURL.standardizedFileURL
             guard seenPaths.insert(url.path).inserted else { continue }
+            // Option A: never hash a cloud stub — opening the handle would force a download.
+            if CloudHydrationState.state(for: url) == .notDownloaded { continue }
             guard let attrs = try? fm.attributesOfItem(atPath: url.path),
                   let type = attrs[.type] as? FileAttributeType,
                   type == .typeRegular,

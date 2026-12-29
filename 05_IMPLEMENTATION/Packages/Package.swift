@@ -75,6 +75,9 @@ let package = Package(
         ),
         .target(
             name: "FileAccessService",
+            dependencies: [
+                "AuroraCore",
+            ],
             swiftSettings: [
                 .swiftLanguageMode(.v6),
             ]

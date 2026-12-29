@@ -1,4 +1,5 @@
 import AppKit
+import AuroraCore
 import CryptoKit
 import Foundation
 
@@ -376,5 +377,75 @@ public final class VolumeMountObserver {
         }
 
         tokens = [mountToken, unmountToken]
+    }
+}
+
+// MARK: - Option A: Cloud folder hydration state & picker
+
+/// Hydration/materialization state of a cloud-stored file.
+/// Opening a FileHandle on a `.notDownloaded` stub would trigger a macOS bulk download.
+public enum CloudHydrationState: String, Sendable, Equatable {
+    /// Materialized locally (or a plain local file).
+    case downloaded
+    /// File Provider stub only — reading bytes would force a download.
+    case notDownloaded
+    /// Not a cloud-storage path.
+    case notCloud
+
+    public static func state(for url: URL) -> CloudHydrationState {
+        let standardized = url.standardizedFileURL
+        guard CloudStoragePathClassifier.isCloudStoragePath(standardized.path) else {
+            return .notCloud
+        }
+        // The key exists for File Provider items; nil means a regular materialized file.
+        guard let status = try? standardized.resourceValues(
+            forKeys: [.ubiquitousItemDownloadingStatusKey]
+        ).ubiquitousItemDownloadingStatus else {
+            return .downloaded
+        }
+        return status == .notDownloaded ? .notDownloaded : .downloaded
+    }
+}
+
+public enum CloudFolderPickResult: Sendable, Equatable {
+    case chosen(URL)
+    case cancelled
+    /// No `~/Library/CloudStorage` container — Google Drive for Desktop not installed.
+    case googleDriveUnavailable
+}
+
+extension FolderPicker {
+    /// Panel pre-pointed at `~/Library/CloudStorage`, defaulting to the first
+    /// `GoogleDrive-*` volume when present. The chosen URL still feeds the
+    /// existing security-scoped bookmark flow at the call site.
+    @MainActor
+    public static func chooseCloudFolder() -> CloudFolderPickResult {
+        let cloudRoot = URL(
+            fileURLWithPath: CloudStoragePathClassifier.cloudStorageRootPath,
+            isDirectory: true
+        )
+        guard FileManager.default.fileExists(atPath: cloudRoot.path) else {
+            return .googleDriveUnavailable
+        }
+
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = false
+        panel.allowsMultipleSelection = false
+        panel.resolvesAliases = true
+        panel.directoryURL = CloudStoragePathClassifier.firstGoogleDriveRoot() ?? cloudRoot
+        panel.prompt = "Add Cloud Folder"
+        panel.message = "Choose a Google Drive (or other cloud storage) folder. "
+            + "Google Drive for Desktop must be in Stream files mode."
+
+        guard panel.runModal() == .OK, let raw = panel.urls.first else {
+            return .cancelled
+        }
+        let url = raw.standardizedFileURL
+        guard CloudStoragePathClassifier.isCloudStoragePath(url.path) else {
+            return .cancelled
+        }
+        return .chosen(url)
     }
 }

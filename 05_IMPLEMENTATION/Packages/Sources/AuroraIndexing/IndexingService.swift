@@ -76,12 +76,19 @@ public struct IndexingProgress: Sendable, Equatable {
 public actor IndexingService {
     private let database: AuroraDatabase
     private let batchSize: Int
+    /// Option A: live network reachability injected from the app layer.
+    private let networkStatusProvider: @Sendable () -> Bool
     private var watchers: [Int64: FSEventsWatcher] = [:]
     private var activeFolderIDs: Set<Int64> = []
 
-    public init(database: AuroraDatabase, batchSize: Int = 200) {
+    public init(
+        database: AuroraDatabase,
+        batchSize: Int = 200,
+        networkStatusProvider: @escaping @Sendable () -> Bool = { true }
+    ) {
         self.database = database
         self.batchSize = max(1, batchSize)
+        self.networkStatusProvider = networkStatusProvider
     }
 
     /// Returns whether a scan is currently running for the given folder ID.
@@ -143,6 +150,32 @@ public actor IndexingService {
         activeFolderIDs.insert(folderID)
         defer { activeFolderIDs.remove(folderID) }
 
+        // Option A guardrail: never scan a cloud folder while offline. Record the run
+        // as interrupted and skip missing-file reconciliation so zero cloud items get `missing_at`.
+        let isCloudFolder = CloudStoragePathClassifier.isCloudStoragePath(folder.canonicalPath)
+        if isCloudFolder && !networkStatusProvider() {
+            try database.finishIndexRun(
+                id: scanID,
+                status: .interrupted,
+                scanErrors: 0,
+                rootReadable: true,
+                rootVolumeOnline: false,
+                lastError: "Network offline — cloud folder scan skipped; no items marked missing."
+            )
+            return IndexScanSummary(
+                folderID: folderID,
+                scanID: scanID,
+                status: .interrupted,
+                scannedCount: 0,
+                addedCount: 0,
+                updatedCount: 0,
+                renamedCount: 0,
+                missingMarkedCount: 0,
+                scanErrors: 0,
+                durationSeconds: Date().timeIntervalSince(startTime)
+            )
+        }
+
         var isDirectory: ObjCBool = false
         let exists = fm.fileExists(atPath: standardizedRoot.path, isDirectory: &isDirectory)
         let readable = exists && isDirectory.boolValue && fm.isReadableFile(atPath: standardizedRoot.path)
@@ -180,7 +213,7 @@ public actor IndexingService {
         var lastError: String?
         var wasCancelled = false
 
-        let resourceKeys: [URLResourceKey] = [
+        var resourceKeys: [URLResourceKey] = [
             .isRegularFileKey,
             .isDirectoryKey,
             .fileSizeKey,
@@ -189,6 +222,9 @@ public actor IndexingService {
             .contentTypeKey,
             .fileResourceIdentifierKey,
         ]
+        if isCloudFolder {
+            resourceKeys.append(.ubiquitousItemDownloadingStatusKey)
+        }
 
         var batch: [(item: MediaItemRecord, cameraModel: String, lensModel: String)] = []
         batch.reserveCapacity(batchSize)
@@ -274,9 +310,13 @@ public actor IndexingService {
             let utiString = values.contentType?.identifier
             let posixInode = Self.readPOSIXInode(path: standardized.path)
 
+            // Option A: unmaterialized cloud stubs are indexed by name/size/date/path only.
+            let stubOnly = isCloudFolder
+                && values.ubiquitousItemDownloadingStatus == .notDownloaded
+
             var width: Int?
             var height: Int?
-            if mediaType == "photo" {
+            if mediaType == "photo", !stubOnly {
                 let dims = Self.readImageDimensionsHeaderOnly(url: standardized)
                 width = dims.width
                 height = dims.height
@@ -397,7 +437,11 @@ public actor IndexingService {
             lastError = "Folder unavailable or identity could not be confirmed. Missing-file reconciliation skipped."
         }
         wasCancelled = wasCancelled || Task.isCancelled
-        let finalStatus: IndexRunStatus = wasCancelled ? .cancelled : (stillReadable && enumerator != nil ? .completed : .failed)
+        var finalStatus: IndexRunStatus = wasCancelled ? .cancelled : (stillReadable && enumerator != nil ? .completed : .failed)
+        if isCloudFolder && finalStatus == .completed && !networkStatusProvider() {
+            finalStatus = .interrupted
+            lastError = "Network offline — cloud folder scan interrupted; missing-file reconciliation skipped."
+        }
         try database.finishIndexRun(
             id: scanID,
             status: finalStatus,
@@ -408,7 +452,8 @@ public actor IndexingService {
         )
 
         var missingMarked = 0
-        if finalStatus == .completed && scanErrors == 0 && !Task.isCancelled {
+        if finalStatus == .completed && scanErrors == 0 && !Task.isCancelled
+            && (!isCloudFolder || networkStatusProvider()) {
             missingMarked = try database.reconcileMissingFiles(folderID: folderID, scanID: scanID)
         }
 

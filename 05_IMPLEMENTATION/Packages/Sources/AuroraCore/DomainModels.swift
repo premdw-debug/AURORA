@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 
 /// Status lifecycle for a folder indexing run.
@@ -381,5 +382,94 @@ public struct RecipeVersion: Identifiable, Sendable {
         self.id = id
         self.name = name
         self.recipe = recipe
+    }
+}
+
+// MARK: - Option A: Cloud (File Provider) folder detection — no schema migration
+
+/// Pure, testable detection of macOS File Provider cloud-storage folders
+/// (Google Drive for Desktop, Dropbox, …) under `~/Library/CloudStorage/`.
+public enum CloudStoragePathClassifier: Sendable {
+    /// Real user home directory. Under the App Sandbox (`com.apple.security.app-sandbox`),
+    /// `NSHomeDirectory()` returns the sandbox container (`~/Library/Containers/<bundle>/Data`),
+    /// hiding `~/Library/CloudStorage`. `getpwuid(getuid())` resolves the true user home.
+    static var realUserHomePath: String {
+        if let pw = getpwuid(getuid()), let dir = pw.pointee.pw_dir {
+            let path = String(cString: dir)
+            if !path.isEmpty { return path }
+        }
+        if let envHome = ProcessInfo.processInfo.environment["HOME"], !envHome.isEmpty {
+            return envHome
+        }
+        return NSHomeDirectory()
+    }
+
+    /// Default container path; injectable in tests via the `root:` parameters.
+    public static var cloudStorageRootPath: String {
+        realUserHomePath + "/Library/CloudStorage"
+    }
+
+    /// True when `path` lives inside the CloudStorage container (not the container root itself).
+    public static func isCloudStoragePath(_ path: String, root: String? = nil) -> Bool {
+        let base = (root ?? cloudStorageRootPath).standardizedFilePath
+        guard !base.isEmpty else { return false }
+        let standardized = path.standardizedFilePath
+        guard !standardized.isEmpty else { return false }
+        return standardized.hasPrefix(base + "/")
+    }
+
+    /// True when `path` belongs to a Google Drive for Desktop volume
+    /// (`~/Library/CloudStorage/GoogleDrive-<account>/…`).
+    public static func isGoogleDrivePath(_ path: String, root: String? = nil) -> Bool {
+        let base = (root ?? cloudStorageRootPath).standardizedFilePath
+        guard isCloudStoragePath(path, root: root) else { return false }
+        let remainder = String(path.standardizedFilePath.dropFirst(base.count + 1))
+        let firstComponent = remainder.split(separator: "/").first.map(String.init) ?? ""
+        return firstComponent.hasPrefix("GoogleDrive-")
+    }
+
+    /// Human-readable provider name, or nil for non-cloud paths.
+    public static func cloudProviderName(for path: String, root: String? = nil) -> String? {
+        guard isCloudStoragePath(path, root: root) else { return nil }
+        return isGoogleDrivePath(path, root: root) ? "Google Drive" : "Cloud"
+    }
+
+    /// First installed `GoogleDrive-*` root inside the CloudStorage container, or nil.
+    public static func firstGoogleDriveRoot(in root: URL? = nil) -> URL? {
+        let base = root ?? URL(fileURLWithPath: cloudStorageRootPath, isDirectory: true)
+        guard let names = try? FileManager.default.contentsOfDirectory(atPath: base.path) else {
+            return nil
+        }
+        return names
+            .filter { $0.hasPrefix("GoogleDrive-") }
+            .sorted()
+            .first
+            .map { base.appendingPathComponent($0, isDirectory: true) }
+    }
+}
+
+private extension String {
+    var standardizedFilePath: String {
+        (self as NSString).standardizingPath
+            .precomposedStringWithCanonicalMapping
+    }
+}
+
+public extension IndexedFolderRecord {
+    /// True when this folder root is a cloud (File Provider) folder. Computed
+    /// from `canonicalPath`, so no `is_cloud` migration is required and all
+    /// existing rows remain valid.
+    var isCloud: Bool {
+        CloudStoragePathClassifier.isCloudStoragePath(canonicalPath)
+    }
+
+    /// True specifically for Google Drive for Desktop roots.
+    var isGoogleDrive: Bool {
+        CloudStoragePathClassifier.isGoogleDrivePath(canonicalPath)
+    }
+
+    /// "Google Drive" / "Cloud" for cloud folders, else "".
+    var cloudProviderName: String {
+        CloudStoragePathClassifier.cloudProviderName(for: canonicalPath) ?? ""
     }
 }

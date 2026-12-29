@@ -191,12 +191,14 @@ struct SidebarView: View {
                 } else {
                     ForEach(container.indexedFolders) { folder in
                         let isFiltered = container.selectedFolderFilterID == folder.id
+                        let cloudOffline = folder.isCloud && !container.isNetworkAvailable
+                        let folderIcon = folder.isCloud ? (cloudOffline ? "icloud.slash" : "icloud") : "folder"
                         SidebarRow(
                             title: Text(verbatim: folder.displayName),
-                            systemImage: "folder",
+                            systemImage: folderIcon,
                             isActive: isFiltered
                         ) {
-                            if !folder.isOnline {
+                            if !folder.isOnline || cloudOffline {
                                 Image(systemName: "exclamationmark.triangle")
                                     .font(.system(size: 10))
                                     .foregroundStyle(.secondary)
@@ -212,7 +214,9 @@ struct SidebarView: View {
                         .sidebarFilterRow(isActive: isFiltered) {
                             container.openMedia(in: folder)
                         }
-                        .help(folder.canonicalPath)
+                        .help(cloudOffline
+                            ? "Offline — connect to the internet to access \(folder.cloudProviderName)"
+                            : folder.canonicalPath)
                         .contextMenu {
                             if container.selectedFolderFilterID != nil {
                                 Button {
@@ -245,10 +249,10 @@ struct SidebarView: View {
             } header: {
                 SidebarHeader(
                     title: Text("sidebar.section.folders", bundle: .main),
-                    addLabel: Text("toolbar.add_folder.accessibility", bundle: .main)
-                ) {
-                    container.addFoldersFromPanel()
-                }
+                    addLabel: Text("toolbar.add_folder.accessibility", bundle: .main),
+                    onAddLocal: { container.addFoldersFromPanel() },
+                    onAddCloud: { container.addGoogleDriveFolder() }
+                )
             }
         }
         .listStyle(.sidebar)
@@ -370,7 +374,8 @@ private struct SidebarCount: View {
 private struct SidebarHeader: View {
     let title: Text
     let addLabel: Text
-    let onAdd: () -> Void
+    let onAddLocal: () -> Void
+    let onAddCloud: () -> Void
 
     @State private var isHovering = false
 
@@ -378,7 +383,10 @@ private struct SidebarHeader: View {
         HStack {
             title
             Spacer()
-            Button(action: onAdd) {
+            Menu {
+                Button("Add Local Folder…", action: onAddLocal)
+                Button("Add Google Drive…", action: onAddCloud)
+            } label: {
                 Image(systemName: "plus")
                     .font(.system(size: 11, weight: .semibold))
                     .frame(width: SidebarMetrics.accessoryWidth, height: SidebarMetrics.accessoryWidth)
@@ -388,7 +396,9 @@ private struct SidebarHeader: View {
                     )
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .fixedSize()
             .onHover { isHovering = $0 }
             .help(addLabel)
             .accessibilityLabel(addLabel)

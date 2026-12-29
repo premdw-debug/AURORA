@@ -151,6 +151,13 @@ extension AppContainer {
     }
 
     func openMedia(in folder: IndexedFolderRecord) {
+        if folder.isCloud && !isNetworkAvailable {
+            lastErrorMessage = "Offline — reconnect to browse \(folder.displayName)."
+            selectedFolderFilterID = folder.id
+            activeMediaKind = nil
+            selectedDestination = .allMedia
+            return
+        }
         guard let bookmarkData = folder.bookmarkData, let folderID = folder.id else {
             lastErrorMessage = String(localized: "photo.error.folder_unavailable", bundle: .main)
             return
@@ -242,6 +249,11 @@ extension AppContainer {
     }
 
     func openMediaItem(_ item: MediaLibraryItem) {
+        if isCloudURL(item.url) && !isNetworkAvailable {
+            let provider = CloudStoragePathClassifier.cloudProviderName(for: item.url.path) ?? "a cloud folder"
+            lastErrorMessage = "“\(item.url.lastPathComponent)” is in \(provider) and you’re offline. Reconnect to open it."
+            return
+        }
         // The filmstrip, keyboard and grid must all hand off playback the same way.
         if activeMediaKind == .video && item.kind == .photo {
             if let url = activeVideoURL { saveVideoResumeIfPublic(url) }
@@ -400,6 +412,7 @@ extension AppContainer {
             guard let self else { return }
             for neighbor in neighborURLs {
                 if Task.isCancelled { return }
+                if CloudHydrationState.state(for: neighbor) == .notDownloaded { continue }
                 if self.recentDecodedPhotos[neighbor] != nil { continue }
                 if let decoded = try? await self.photoPrefetcher.image(for: neighbor, frameIndex: 0) {
                     if Task.isCancelled { return }

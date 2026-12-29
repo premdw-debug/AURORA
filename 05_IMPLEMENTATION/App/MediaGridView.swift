@@ -441,7 +441,14 @@ struct MediaGridView: View {
                 if filterLabel != nil || hasDestinationActions {
                     contextStrip
                 }
-                if displayedItems.isEmpty {
+                if let cloudFolder = filteredFolder, cloudFolder.isCloud, !container.isNetworkAvailable {
+                    ContentUnavailableView {
+                        Label("Connect to the internet to access \(cloudFolder.cloudProviderName)", systemImage: "icloud.slash")
+                    } description: {
+                        Text("AURORA doesn’t download or modify your cloud files while offline.")
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if displayedItems.isEmpty {
                     if container.isSearching { Color.clear } else { emptyState }
                 } else {
                     if viewMode == .list {
@@ -893,7 +900,7 @@ struct MediaGridView: View {
         } label: {
             Label("Delete", systemImage: "trash")
         }
-        .disabled(items.isEmpty)
+        .disabled(items.isEmpty || items.contains { container.isCloudURL($0.url) })
         .help("Move to Recently Deleted")
     }
 
@@ -1033,6 +1040,7 @@ struct MediaGridView: View {
                 Button("Hide \(count) Items") {
                     container.hideMediaItems(container.selectedGridItems)
                 }
+                .disabled(container.selectedGridItemURLs.contains { container.isCloudURL($0) })
             }
             Button("Batch Rename \(count) Items…") {
                 container.isBatchRenamePresented = true
@@ -1046,6 +1054,7 @@ struct MediaGridView: View {
             container.itemsToTrash = container.selectedGridItems
             container.isBatchTrashConfirmPresented = true
         }
+        .disabled(container.selectedGridItemURLs.contains { container.isCloudURL($0) })
     }
 
     @ViewBuilder
@@ -1071,6 +1080,7 @@ struct MediaGridView: View {
                 container.itemToTrash = item
                 container.isTrashConfirmPresented = true
             }
+            .disabled(container.isCloudURL(item.url))
         } else if container.selectedDestination == .openedFiles {
             Divider()
             Button("Reveal in Finder") {
@@ -1144,14 +1154,17 @@ struct MediaGridView: View {
                 Button("Hide") {
                     container.hideMediaItem(item)
                 }
+                .disabled(container.isCloudURL(item.url))
             }
             Button("Rename…") {
                 container.itemToRename = item
             }
+            .disabled(container.isCloudURL(item.url))
             Button("Move to Recently Deleted…", role: .destructive) {
                 container.itemToTrash = item
                 container.isTrashConfirmPresented = true
             }
+            .disabled(container.isCloudURL(item.url))
         }
     }
 

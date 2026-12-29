@@ -15,9 +15,49 @@ import FileAccessService
 import Foundation
 import MediaImageEngine
 import MediaVideoEngine
+import Network
 import Observation
 import SwiftUI
 import UniformTypeIdentifiers
+
+/// Option A: Live internet reachability for cloud (File Provider) folders.
+/// Defaults to `true` until NWPathMonitor delivers its first update so launch never flashes offline.
+@Observable
+final class ConnectivityMonitor: @unchecked Sendable {
+    static let shared = ConnectivityMonitor()
+
+    @MainActor private(set) var isNetworkAvailable: Bool = true
+
+    @ObservationIgnored private let monitor = NWPathMonitor()
+    @ObservationIgnored private let queue = DispatchQueue(label: "local.aurora.connectivity")
+    @ObservationIgnored private let lock = NSLock()
+    @ObservationIgnored private var _isOnline = true
+
+    var isOnlineSnapshot: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return _isOnline
+    }
+
+    private init() {
+        monitor.pathUpdateHandler = { [weak self] path in
+            let satisfied = path.status == .satisfied
+            guard let self else { return }
+            self.lock.lock()
+            self._isOnline = satisfied
+            self.lock.unlock()
+            Task { @MainActor [weak self] in
+                guard let self, self.isNetworkAvailable != satisfied else { return }
+                self.isNetworkAvailable = satisfied
+            }
+        }
+        monitor.start(queue: queue)
+    }
+
+    deinit {
+        monitor.cancel()
+    }
+}
 
 /// Main-actor application container wiring database, indexing, file access, photo viewer, and video player services.
 @MainActor
@@ -699,6 +739,11 @@ final class AppContainer {
         _ items: [MediaLibraryItem], hiddenAt: Date?, deletedAt: Date?, failure: String,
         _ change: (AuroraDatabase, Int64) throws -> Void
     ) {
+        let cloudCount = items.filter { isCloudURL($0.url) }.count
+        guard cloudCount == 0 else {
+            lastErrorMessage = "\(failure): \(cloudCount) item(s) are in a cloud folder and can't be modified here."
+            return
+        }
         let done = performBatch(items, failure: failure) { db, mediaID, key in
             try change(db, mediaID)
             storeVaultFlags(for: key, hiddenAt: hiddenAt, deletedAt: deletedAt)
@@ -883,7 +928,12 @@ final class AppContainer {
     init() {
         let openResult = Self.openCatalogDatabase()
         self.database = openResult.database
-        self.indexingService = openResult.database.map { IndexingService(database: $0) }
+        let connectivityMonitor = ConnectivityMonitor.shared
+        self.indexingService = openResult.database.map {
+            IndexingService(database: $0, networkStatusProvider: {
+                connectivityMonitor.isOnlineSnapshot
+            })
+        }
         self.sqliteVersion = (try? openResult.database?.sqliteVersion()) ?? ""
         self.catalogDBURL = openResult.dbURL
         self.catalogBackupDirectory = openResult.backupDirectory
@@ -1094,6 +1144,10 @@ final class AppContainer {
     }
 
     func renameMediaItem(_ item: MediaLibraryItem, toNewBaseName newBaseName: String) {
+        guard !isCloudURL(item.url) else {
+            lastErrorMessage = "Cloud items can't be renamed in AURORA. Rename them in Google Drive."
+            return
+        }
         let trimmed = newBaseName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !trimmed.contains("/"), trimmed != ".", trimmed != ".." else {
             lastErrorMessage = "Enter a filename, not a path."
@@ -1463,6 +1517,10 @@ final class AppContainer {
 
     func indexAuthorizedFolder(_ folder: IndexedFolderRecord, rootURL: URL) {
         guard let folderID = folder.id else { return }
+        if folder.isCloud && !connectivity.isNetworkAvailable {
+            lastErrorMessage = "Offline — reconnect to scan \(folder.displayName)."
+            return
+        }
         if activeIndexTasks[folderID] != nil {
             // A scan is already running for this folder; mark it to rescan once finished.
             pendingRescanFolderIDs.insert(folderID)
@@ -1488,6 +1546,10 @@ final class AppContainer {
 
     func indexFolderAndWatch(_ folder: IndexedFolderRecord, rootURL: URL) async {
         guard let indexingService, let folderID = folder.id else { return }
+        if folder.isCloud && !connectivity.isNetworkAvailable {
+            self.indexingProgress = nil
+            return
+        }
         self.indexingProgress = IndexingProgress(
             folderID: folderID,
             folderName: folder.displayName,
@@ -1577,9 +1639,31 @@ final class AppContainer {
 
     // MARK: - Folder Authorization
 
+    let connectivity = ConnectivityMonitor.shared
+
+    var isNetworkAvailable: Bool {
+        connectivity.isNetworkAvailable
+    }
+
+    func isCloudURL(_ url: URL) -> Bool {
+        CloudStoragePathClassifier.isCloudStoragePath(url.standardizedFileURL.path)
+    }
+
     func addFoldersFromPanel() {
         lastErrorMessage = nil
         isFolderImporterPresented = true
+    }
+
+    func addGoogleDriveFolder() {
+        lastErrorMessage = nil
+        switch FolderPicker.chooseCloudFolder() {
+        case let .chosen(url):
+            handleImportedFolders(.success([url]))
+        case .cancelled:
+            break
+        case .googleDriveUnavailable:
+            lastErrorMessage = "Google Drive for Desktop isn't installed. Install it, sign in, and keep Stream files mode enabled."
+        }
     }
 
     func handleImportedFolders(_ result: Result<[URL], Error>) {
@@ -2059,7 +2143,11 @@ final class AppContainer {
             installed = true
             let reopened = try AuroraDatabase.open(at: dbURL)
             self.database = reopened
-            self.indexingService = IndexingService(database: reopened)
+            let monitor = ConnectivityMonitor.shared
+            self.indexingService = IndexingService(
+                database: reopened,
+                networkStatusProvider: { monitor.isOnlineSnapshot }
+            )
             self.sqliteVersion = (try? reopened.sqliteVersion()) ?? ""
             self.databaseFallbackError = nil
             self.isDatabaseFallbackAlertPresented = false
