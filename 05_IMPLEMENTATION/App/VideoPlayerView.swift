@@ -31,8 +31,7 @@ private enum Aurora {
     /// Shared by the glass, its rim and the drag hit area.
     static let deckShape = Capsule(style: .continuous)
     /// Specular hairline: bright on top, fading toward the bottom.
-    static let rim = LinearGradient(colors: [.white.opacity(0.32), .white.opacity(0.08)],
-                                    startPoint: .top, endPoint: .bottom)
+    static let rim = AppleTVGlassSurface<Capsule>.rim
     /// Keep narrow layouts compact, with a longer seek track on larger displays.
     static func deckWidth(in free: CGFloat) -> CGFloat { max(300, min(520, free - 32)) }
     static let drawerMotion = Animation.snappy(duration: 0.2, extraBounce: 0)
@@ -393,7 +392,8 @@ private final class PlayerSession {
         guard let engine else { return }
         let willPlay = live.state != .playing
         engine.togglePlayPause()
-        hud.show(symbol: willPlay ? "play.fill" : "pause.fill", text: willPlay ? "Play" : "Pause")
+        hud.show(symbol: willPlay ? "play.fill" : "pause.fill", text: willPlay ? "Play" : "Pause",
+                 style: .topTransport)
     }
 
     func seek(by delta: Double) {
@@ -917,10 +917,15 @@ private struct ChromeLayer: View {
         let position: CGSize = isDocked ? .zero
             : clamped(dragOffset ?? CGSize(width: storedX, height: storedY), deckWidth: deckWidth, freeWidth: freeWidth)
         // Near the top edge, the timeline preview has to open downward.
-        let nearTop = !isDocked && size.height - Aurora.deckHeight - Aurora.floatingInset + position.height < 160
+        let deckTopY = size.height - Aurora.deckHeight - Aurora.floatingInset + position.height
+        let nearTop = !isDocked && deckTopY < 160
+        // Keep the top HUD clear of a Top-docked deck or a Floating deck dragged near the top.
+        let topHUDPadding: CGFloat = mode == .top
+            ? Aurora.deckHeight + 20
+            : (!isDocked && deckTopY < 64 ? max(16, deckTopY + Aurora.deckHeight + 12) : 16)
 
         ZStack {
-            HUDLayer(session: session)
+            HUDLayer(session: session, topPadding: topHUDPadding)
                 .padding(.trailing, inset)
 
             VStack(spacing: 0) {
@@ -1085,11 +1090,12 @@ private struct TopRightControls: View {
 
 private struct HUDLayer: View {
     let session: PlayerSession
+    let topPadding: CGFloat
 
     var body: some View {
         ZStack {
             AppleTVSeekLayer(hud: session.hud)
-            CenterHUD(hud: session.hud)
+            CenterHUD(hud: session.hud, topPadding: topPadding)
             LevelLayer(session: session)
         }
     }
@@ -1097,14 +1103,38 @@ private struct HUDLayer: View {
 
 private struct CenterHUD: View {
     let hud: FeedbackHUDController
+    let topPadding: CGFloat
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    // Scale is anchored at the top, because the transitioning frame fills the stage.
+    private var topTransition: AnyTransition {
+        reduceMotion ? .opacity
+            : .opacity.combined(with: .scale(scale: 0.96, anchor: .top)).combined(with: .offset(y: -6))
+    }
 
     var body: some View {
         ZStack {
             if let payload = hud.payload {
-                AppleTVFeedbackHUD(symbol: payload.symbol, text: payload.text)
-                    .transition(.opacity)
+                switch payload.style {
+                case .center:
+                    AppleTVFeedbackHUD(symbol: payload.symbol, text: payload.text)
+                        .transition(.opacity)
+                case .topTransport:
+                    AppleTVTransportCapsuleHUD(symbol: payload.symbol, text: payload.text)
+                        .padding(.top, topPadding)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                        .transition(topTransition)
+                case let .topCapsule(isForward):
+                    AppleTVNavigationCapsuleHUD(symbol: payload.symbol, text: payload.text,
+                                                isForward: isForward)
+                        .padding(.top, topPadding)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                        .transition(topTransition)
+                }
             }
         }
+        // Keeps centred HUDs centred while no top capsule is stretching the stack.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .allowsHitTesting(false)
     }
 }
@@ -1213,33 +1243,25 @@ private struct DeckSurface: ViewModifier {
     private var shape: Capsule { Aurora.deckShape }
 
     func body(content: Content) -> some View {
+        let glassed = content.modifier(AppleTVGlassSurface(shape: shape))
         // The compiler check keeps the file building with pre-26 SDKs.
         #if compiler(>=6.2)
         if #available(macOS 26.0, *) {
-            content
-                // Behind the content, so the rim never crosses the hover preview.
-                .background { shape.strokeBorder(Aurora.rim, lineWidth: 0.6) }
-                // A light smoke tint lets footage through and still backs white controls.
-                .glassEffect(.regular.tint(Color.black.opacity(0.16)), in: shape)
+            glassed
         } else {
-            frosted(content)
+            glassed.overlay(alignment: mode == .top ? .bottom : .top) { ribbonAccent }
         }
         #else
-        frosted(content)
+        glassed.overlay(alignment: mode == .top ? .bottom : .top) { ribbonAccent }
         #endif
     }
 
-    private func frosted(_ content: Content) -> some View {
-        content.background {
-            shape.fill(.ultraThinMaterial)
-                .shadow(color: .black.opacity(0.35), radius: 14, y: 6)
-                .overlay(shape.fill(Color.black.opacity(0.28)))
-                .overlay(shape.strokeBorder(Aurora.rim, lineWidth: 0.6))
-                .overlay(alignment: mode == .top ? .bottom : .top) {
-                    Capsule().fill(Aurora.ribbon).frame(height: 1)
-                        .padding(.horizontal, 48).opacity(0.35)
-                }
-        }
+    private var ribbonAccent: some View {
+        Capsule().fill(Aurora.ribbon)
+            .frame(height: 1)
+            .padding(.horizontal, 48)
+            .opacity(0.35)
+            .allowsHitTesting(false)
     }
 }
 

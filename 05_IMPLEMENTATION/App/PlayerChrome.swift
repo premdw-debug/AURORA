@@ -262,8 +262,44 @@ struct AppleTVVolumeSlider: View {
     }
 }
 
+/// Liquid Glass on macOS 26 and later; a frosted material on macOS 15.
+/// The recipe matches the player's `DeckSurface`.
+struct AppleTVGlassSurface<S: InsettableShape>: ViewModifier {
+    let shape: S
+
+    /// Specular hairline: bright on top, fading toward the bottom.
+    nonisolated static var rim: LinearGradient {
+        LinearGradient(colors: [.white.opacity(0.32), .white.opacity(0.08)],
+                       startPoint: .top, endPoint: .bottom)
+    }
+
+    func body(content: Content) -> some View {
+        // The compiler check keeps the file building with pre-26 SDKs.
+        #if compiler(>=6.2)
+        if #available(macOS 26.0, *) {
+            content
+                .background { shape.strokeBorder(Self.rim, lineWidth: 0.6) }
+                .glassEffect(.regular.tint(Color.black.opacity(0.16)), in: shape)
+        } else {
+            frosted(content)
+        }
+        #else
+        frosted(content)
+        #endif
+    }
+
+    private func frosted(_ content: Content) -> some View {
+        content.background {
+            shape.fill(.ultraThinMaterial)
+                .shadow(color: .black.opacity(0.35), radius: 14, y: 6)
+                .overlay(shape.fill(Color.black.opacity(0.28)))
+                .overlay(shape.strokeBorder(Self.rim, lineWidth: 0.6))
+        }
+    }
+}
+
 /// Transient center feedback bezel shown briefly when keyboard shortcuts trigger actions.
-/// Tuned with balanced Liquid Glass translucency and a specular edge for legibility on any media.
+/// Liquid Glass with a specular edge for legibility on any media.
 struct AppleTVFeedbackHUD: View {
     let symbol: String
     let text: String
@@ -281,26 +317,33 @@ struct AppleTVFeedbackHUD: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 14)
-        .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .fill(Color.black.opacity(0.30))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [Color.white.opacity(0.34), Color.white.opacity(0.10)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            ),
-                            lineWidth: 0.75
-                        )
-                )
-                .shadow(color: .black.opacity(0.24), radius: 14, x: 0, y: 6)
-        )
+        .modifier(AppleTVGlassSurface(shape: RoundedRectangle(cornerRadius: 20, style: .continuous)))
+        .environment(\.colorScheme, .dark)
+        .allowsHitTesting(false)
+    }
+}
+
+/// Compact horizontal capsule for Play / Pause, placed at the top so the picture stays clear.
+struct AppleTVTransportCapsuleHUD: View {
+    let symbol: String
+    let text: String
+
+    var body: some View {
+        HStack(spacing: 7) {
+            Image(systemName: symbol)
+                .font(.system(size: 12, weight: .bold))
+                // Fixed slot, so the label does not shift between play and pause.
+                .frame(width: 13)
+            Text(text)
+                .font(.system(size: 12.5, weight: .semibold, design: .rounded))
+        }
+        .foregroundStyle(.white)
+        .shadow(color: .black.opacity(0.28), radius: 2, x: 0, y: 1)
+        .padding(.horizontal, 15)
+        .padding(.vertical, 8)
+        .modifier(AppleTVGlassSurface(shape: Capsule(style: .continuous)))
+        .environment(\.colorScheme, .dark)
+        .accessibilityElement(children: .combine)
         .allowsHitTesting(false)
     }
 }
@@ -330,29 +373,11 @@ struct AppleTVNavigationCapsuleHUD: View {
                     .foregroundStyle(.white.opacity(0.92))
             }
         }
-        .shadow(color: .black.opacity(0.32), radius: 2, x: 0, y: 1)
+        .shadow(color: .black.opacity(0.28), radius: 2, x: 0, y: 1)
         .padding(.horizontal, 13)
         .padding(.vertical, 6)
-        .background(
-            Capsule(style: .continuous)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    Capsule(style: .continuous)
-                        .fill(Color.black.opacity(0.18))
-                )
-                .overlay(
-                    Capsule(style: .continuous)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [Color.white.opacity(0.36), Color.white.opacity(0.12)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            ),
-                            lineWidth: 0.75
-                        )
-                )
-                .shadow(color: .black.opacity(0.18), radius: 8, x: 0, y: 3)
-        )
+        .modifier(AppleTVGlassSurface(shape: Capsule(style: .continuous)))
+        .environment(\.colorScheme, .dark)
         .allowsHitTesting(false)
     }
 }
@@ -360,6 +385,7 @@ struct AppleTVNavigationCapsuleHUD: View {
 /// Display style for transient feedback overlays.
 enum FeedbackHUDStyle: Equatable {
     case center
+    case topTransport
     case topCapsule(isForward: Bool)
 }
 

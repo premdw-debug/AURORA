@@ -76,7 +76,7 @@ struct PhotoViewerView: View {
 
             if let payload = hud.payload {
                 switch payload.style {
-                case .center:
+                case .center, .topTransport:
                     AppleTVFeedbackHUD(symbol: payload.symbol, text: payload.text)
                         .transition(.scale(scale: 0.94).combined(with: .opacity))
                 case let .topCapsule(isForward):
